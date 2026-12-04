@@ -152,7 +152,7 @@ onboarding test and live verification of ChatGPT and Windows clients remain outs
 
 ## For contributors
 
-[Documentation index](docs/README.md) · [Development and test results](docs/RESULTS.md)
+[How to contribute](CONTRIBUTING.md) · [Report a security problem](SECURITY.md) · [Documentation index](docs/README.md) · [Development and test results](docs/RESULTS.md)
 
 ### Upgrading from EverWrapMCP
 

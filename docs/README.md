@@ -17,6 +17,11 @@ Start with the [project overview](../README.md).
 - [Semantic search](SEMANTIC_SEARCH.md)
 - [Large notes and pagination](LARGE_NOTES.md)
 
+## Contributing
+
+- [How to contribute](../CONTRIBUTING.md)
+- [Security policy and private reporting](../SECURITY.md)
+
 ## Development and evidence
 
 These are engineering records, not required reading for installation.
