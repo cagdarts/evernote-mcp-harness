@@ -214,8 +214,9 @@ Compare three options:
 | Self-hosted, single-user instance | Run the harness on a server the user controls, with an always-on connection. | The user operates and updates the server; raw allowed-note content and credentials are processed there. |
 | Managed hosting | Minimize installation and model maintenance for users. | The hosting operator becomes an additional trust boundary and processes raw allowed-note content before masking. |
 
-Prefer evaluating single-user self-hosting first. Keep local installation as an
-option. A tunnel to a local process and a remotely hosted masking service are
+A single-user self-hosted connector (Docker) was built and live tested, then removed
+on 2026-12-04 once it was no longer used; see DECISIONS.md. Local installation is the
+supported route. A tunnel to a local process and a remotely hosted masking service are
 different architectures; explain where raw text is processed in each. Do not
 market hosted masking as "your notes never leave your device."
 

@@ -80,3 +80,12 @@ model and `python -m everwrap.*` commands are still honored (see `names.py` and
 OAuth scope, and the server-side deploy paths and container name. The GitHub
 repository is now `cagdarts/evernote-mcp-harness`, so the published image moves to
 `ghcr.io/cagdarts/evernote-mcp-harness`.
+
+## Self-hosted connector removed (2026-12-04)
+
+The Docker/HTTP remote connector (`remote.py`, `remote_auth.py`, `evernote_link.py`,
+`secret_store.py`, the encrypted credential file store, `deploy/`, the image workflow
+and REMOTE.md) was removed after the owner took it off their server. The harness now
+runs only as a local stdio server with credentials in the OS credential store. The
+code remains in git history. The idle-unloading redaction worker stays as an
+opt-in local setting.

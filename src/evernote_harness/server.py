@@ -158,8 +158,8 @@ def build_server(service) -> Server:
             error = "Request denied by the local note access policy."
         except Exception as failure:
             if _caused_by(failure, EvernoteSignInRequired):
-                error = ("Evernote sign-in needed: reconnect Evernote MCP Harness in your client "
-                         "(remote) or run its connect command (local).")
+                error = ("Evernote sign-in needed: run the Evernote MCP Harness connect command "
+                         "(python -m evernote_harness.connect).")
             elif _caused_by(failure, UpstreamUnavailable):
                 error = ("Evernote could not complete this request right now (upstream error). "
                          "Try again later.")

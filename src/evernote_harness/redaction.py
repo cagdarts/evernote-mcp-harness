@@ -213,7 +213,7 @@ def _worker(mask_dates, languages, idle_seconds):
 def redactor_for(mask_dates=True, languages=("en", "tr")):
     """In-process redactor by default; an idle-unloading worker when configured.
 
-    EVERNOTE_HARNESS_REDACTION_WORKER_IDLE=<seconds> (set in the remote image) keeps the
+    EVERNOTE_HARNESS_REDACTION_WORKER_IDLE=<seconds> keeps the
     models in a child process that exits after that many idle seconds.
     """
     from .names import env

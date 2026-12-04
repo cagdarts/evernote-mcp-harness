@@ -17,7 +17,7 @@ masking enabled. This is not a general recall or relevance benchmark.
 - int8 quantization of the Turkish BERT model was evaluated and rejected: it raised
   resident memory (memory-mapped float weights vs. private int8 copies) and relies on
   the deprecated `torch.ao.quantization` API.
-- The remote image runs masking in an idle-unloading worker process (see REMOTE.md):
+- The (since removed) remote image ran masking in an idle-unloading worker process:
   worker output matched in-process masking on all 40 samples; idle memory drops to
   the ~65 MB server process.
 
@@ -111,7 +111,7 @@ titles or identifiers are recorded here.
   returned masked results.
 - **Claude Desktop (local stdio):** manual config loaded and a tool call completed.
   External edits to the config are only kept when Claude Desktop is quit first.
-- **Self-hosted remote connector (Docker):** claude.ai custom connector completed the
+- **Self-hosted remote connector (Docker, removed 2026-12-04):** claude.ai custom connector completed the
   passphrase OAuth login; keyword and semantic search returned masked results; the
   blocked note was denied before any Evernote call; unauthenticated and forged-token
   requests were refused. Evernote sign-in used the SSH fallback. Browser-based
