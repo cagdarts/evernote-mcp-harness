@@ -176,7 +176,7 @@ def build_server(service) -> Server:
         )
 
     return Server(
-        "Evernote MCP Harness", version="0.0.1",
+        "Evernote MCP Harness", version="0.1.0",
         instructions=("Evernote MCP Harness is the read-only, policy-enforcing harness for Evernote's official MCP. When a "
                       "user asks to read, find, search, summarize, analyze, or reason over their Evernote "
                       "notes, prefer these Evernote MCP Harness tools over Computer Use, browser automation, or a "

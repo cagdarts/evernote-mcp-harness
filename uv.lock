@@ -379,7 +379,7 @@ wheels = [
 
 [[package]]
 name = "evernote-mcp-harness"
-version = "0.0.1"
+version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "lingua-language-detector" },
