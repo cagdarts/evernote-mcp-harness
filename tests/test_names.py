@@ -1,6 +1,7 @@
 """Pre-rename EverWrap settings keep working after the rename to evernote_harness."""
 
 import asyncio
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -69,6 +70,6 @@ def test_keychain_reads_legacy_entry_and_writes_new(monkeypatch):
 def test_legacy_module_path_still_runs():
     result = subprocess.run([sys.executable, "-c", "import runpy, sys; sys.argv = ['x', '--help'];"
                              " runpy.run_module('everwrap.remote', run_name='__main__')"],
-                            cwd=ROOT, env={"PYTHONPATH": str(ROOT / "src")},
+                            cwd=ROOT, env={**os.environ, "PYTHONPATH": str(ROOT / "src")},
                             capture_output=True, text=True, timeout=60)
     assert result.returncode == 0 and "evernote_harness.remote" in result.stdout
