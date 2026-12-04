@@ -1,7 +1,8 @@
 name: Remote image
 on:
+  # Every branch push runs test and image, so a commit can be pushed straight to the
+  # protected main once its required checks are green. Only main publishes.
   push:
-    branches: [main]
   pull_request:
 permissions:
   contents: read
