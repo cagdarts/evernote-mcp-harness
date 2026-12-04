@@ -15,8 +15,8 @@ Codex is optional; ordinary ChatGPT cloud chat does not inherit local MCP regist
 Install Git and [uv](https://docs.astral.sh/uv/getting-started/installation/), then:
 
 ```sh
-git clone https://github.com/cagdarts/everwrapmcp.git
-cd everwrapmcp
+git clone https://github.com/cagdarts/evernote-mcp-harness.git
+cd evernote-mcp-harness
 uv sync --python 3.12
 uv pip install --python .venv/bin/python -r requirements-live.txt
 ```
@@ -127,10 +127,10 @@ entries. Replace both absolute paths with your checkout location. You can run
 {
   "mcpServers": {
     "evernote-harness": {
-      "command": "/ABSOLUTE/PATH/everwrapmcp/.venv/bin/python",
+      "command": "/ABSOLUTE/PATH/evernote-mcp-harness/.venv/bin/python",
       "args": ["-m", "evernote_harness.server"],
       "env": {
-        "PYTHONPATH": "/ABSOLUTE/PATH/everwrapmcp/src"
+        "PYTHONPATH": "/ABSOLUTE/PATH/evernote-mcp-harness/src"
       }
     }
   }
@@ -178,7 +178,7 @@ tunnel-client init \
   --sample sample_mcp_stdio_local \
   --profile evernote-harness \
   --tunnel-id YOUR_TUNNEL_ID \
-  --mcp-command '/usr/bin/env "PYTHONPATH=/ABSOLUTE/PATH/everwrapmcp/src" "/ABSOLUTE/PATH/everwrapmcp/.venv/bin/python" -m evernote_harness.server'
+  --mcp-command '/usr/bin/env "PYTHONPATH=/ABSOLUTE/PATH/evernote-mcp-harness/src" "/ABSOLUTE/PATH/evernote-mcp-harness/.venv/bin/python" -m evernote_harness.server'
 
 tunnel-client doctor --profile evernote-harness --explain
 tunnel-client run --profile evernote-harness

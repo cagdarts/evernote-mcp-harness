@@ -77,4 +77,6 @@ Existing installs keep working: `EVERWRAP_*` settings, `.everwrap-local.json`, t
 model and `python -m everwrap.*` commands are still honored (see `names.py` and
 `src/everwrap/`). Identifiers bound to stored state stay as they were: the
 `everwrap-chunks-v1:` credential format marker, the remote connector's `everwrap`
-OAuth scope, and the server-side deploy paths, container and image names.
+OAuth scope, and the server-side deploy paths and container name. The GitHub
+repository is now `cagdarts/evernote-mcp-harness`, so the published image moves to
+`ghcr.io/cagdarts/evernote-mcp-harness`.

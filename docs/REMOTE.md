@@ -61,7 +61,7 @@ at `https://<your-name>/mcp` and acts as its own OAuth authorization server:
 
 `.github/workflows/remote-image.yml` tests every change, builds the image, starts it
 with fictional secrets and models loaded, and checks that `/mcp` refuses
-unauthenticated requests. Pushes to `main` publish `ghcr.io/cagdarts/everwrapmcp:main`
+unauthenticated requests. Pushes to `main` publish `ghcr.io/cagdarts/evernote-mcp-harness:main`
 and `:sha-<commit>` with a build provenance attestation, using only the workflow's own
 `GITHUB_TOKEN`.
 
@@ -87,7 +87,7 @@ Replace `evernote-harness.example.com` with your name. Run as root on the server
 1. **DNS:** create an A (and optionally AAAA) record for `evernote-harness.example.com`
    pointing to the server.
 2. **Image visibility:** after the first push to `main`, open the package settings for
-   `everwrap` on GitHub and set visibility to public so the server can pull without a
+   `evernote-mcp-harness` on GitHub and set visibility to public so the server can pull without a
    token. The image contains no secrets.
 3. **Directories and files:**
 
@@ -97,14 +97,14 @@ Replace `evernote-harness.example.com` with your name. Run as root on the server
    install -d -m 700 -o 10001 -g 10001 /etc/everwrap/config /var/lib/everwrap
    cp deploy/compose.yaml deploy/everwrap-update /opt/everwrap/
    cp deploy/everwrap-update.service deploy/everwrap-update.timer /etc/systemd/system/
-   printf 'EVERNOTE_HARNESS_PUBLIC_URL=https://evernote-harness.example.com\nEVERWRAP_IMAGE=ghcr.io/cagdarts/everwrapmcp:main\n' \
+   printf 'EVERWRAP_PUBLIC_URL=https://evernote-harness.example.com\nEVERWRAP_IMAGE=ghcr.io/cagdarts/evernote-mcp-harness:main\n' \
      > /etc/everwrap/compose.env
    ```
 
 4. **Secrets** (typed on the server, never pasted into chat or committed):
 
    ```sh
-   IMAGE=ghcr.io/cagdarts/everwrapmcp:main
+   IMAGE=ghcr.io/cagdarts/evernote-mcp-harness:main
    docker pull $IMAGE
    docker run --rm $IMAGE python -m evernote_harness.remote generate-key > /etc/everwrap/credential.key
    docker run --rm -it --user 0 -v /etc/everwrap:/out $IMAGE \
@@ -159,3 +159,20 @@ Keep direct Evernote connectors removed from claude.ai; they bypass this harness
 | Renew Evernote access | Disconnect and connect the connector in Claude, tick **Also reconnect Evernote** if asked |
 | Pause automatic updates | `systemctl disable --now everwrap-update.timer` |
 | Stop the service | `docker compose -f /opt/everwrap/compose.yaml --env-file /etc/everwrap/compose.env down` |
+
+### Servers set up before the rename
+
+The repository moved from `cagdarts/everwrapmcp` to `cagdarts/evernote-mcp-harness`,
+so new images are published as `ghcr.io/cagdarts/evernote-mcp-harness:main`. An
+existing server keeps pulling the old image path, which no longer receives updates,
+until you switch it:
+
+1. After the first push to `main` under the new name, set the new
+   `evernote-mcp-harness` package to public on GitHub.
+2. On the server, copy the updated `deploy/everwrap-update` to `/opt/everwrap/`, or add
+   `Environment=EVERWRAP_SOURCE_IMAGE=ghcr.io/cagdarts/evernote-mcp-harness:main` to
+   the `everwrap-update.service` unit and run `systemctl daemon-reload`.
+3. Run `systemctl start everwrap-update` and check `journalctl -u everwrap-update`.
+
+Server paths, `compose.env`, secrets, stored state and connector tokens stay as they
+are; the new image still reads the `EVERWRAP_*` settings.
