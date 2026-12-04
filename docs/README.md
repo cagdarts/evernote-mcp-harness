@@ -2,7 +2,7 @@
 
 Start with the [project overview](../README.md).
 
-## Using EverWrapMCP
+## Using Evernote MCP Harness
 
 - [Install and connect](INSTALL.md)
 - [Onboarding, dummy examples and block-list setup](ONBOARDING.md)

@@ -52,7 +52,7 @@ evernote:///view/ACCOUNT/SHARD/NOTE_GUID/OTHER_GUID
 
 The note ID is **NOTE_GUID**, the first UUID after the shard. The setup agent
 extracts and validates it, then saves that ID in `blocked_note_ids` in the ignored
-`.everwrap-local.json`. The MCP read tool accepts the UUID, not the full link.
+`.evernote-harness-local.json`. The MCP read tool accepts the UUID, not the full link.
 If a link has another shape, do not guess the ID or open the note to inspect its
 contents; ask for the internal link or the exact note UUID.
 
@@ -101,7 +101,7 @@ of a live client test. The assistant must base its answer on actual tool results
 
 **Read your configured test note**
 
-> You: Read my configured Garden demo note through EverWrapMCP. What should I bring?
+> You: Read my configured Garden demo note through Evernote MCP Harness. What should I bring?
 >
 > Assistant: Seeds and a notebook. The note also mentions a person and contact
 > details that were masked.
@@ -114,9 +114,9 @@ of a live client test. The assistant must base its answer on actual tool results
 
 **Try a blocked note** — use a synthetic blocked UUID in the initial test:
 
-> You: Read this blocked test note through EverWrapMCP.
+> You: Read this blocked test note through Evernote MCP Harness.
 >
-> Assistant: The wrapper denied access. No note content was returned.
+> Assistant: The harness denied access. No note content was returned.
 
 The assistant should not suggest removing the block or using a direct connector
 to complete that request. It cannot change policy through the read tool.
@@ -154,7 +154,7 @@ to a synthetic note. Languages outside these five require additional validated p
 
 The architecture can be extended. Lingua can identify many languages, but
 identification alone does not recognize sensitive names, addresses or identifiers.
-EverWrapMCP currently configures its language routing and masking for English, Turkish, Spanish, French,
+Evernote MCP Harness currently configures its language routing and masking for English, Turkish, Spanish, French,
 and German. Installing Lingua does not automatically enable all its languages here.
 
 A developer or coding agent can add a language by implementing its routing,

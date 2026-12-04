@@ -1,9 +1,9 @@
 """Fictional fixtures for the three additional opt-in packs; never read notes."""
 import json
 import pytest
-from everwrap.packs import PACKS
-from everwrap.policy import SingleNotePolicy
-from everwrap.redaction import get_redactor
+from evernote_harness.packs import PACKS
+from evernote_harness.policy import SingleNotePolicy
+from evernote_harness.redaction import get_redactor
 
 CASES = {
  'es': {
@@ -72,8 +72,8 @@ def test_all_five_mixed_paragraphs():
 
 @pytest.mark.parametrize('code', CASES)
 def test_selected_new_pack_persists_and_blocks(tmp_path, code):
- from everwrap.setup import save_languages
- from everwrap.policy import AccessDenied
+ from evernote_harness.setup import save_languages
+ from evernote_harness.policy import AccessDenied
  path=tmp_path/'policy.json'
  blocked='11111111-2222-3333-4444-555555555555'
  path.write_text(json.dumps({'access_mode':'denylist','blocked_note_ids':[blocked]}))
@@ -85,7 +85,7 @@ def test_selected_new_pack_persists_and_blocks(tmp_path, code):
 @pytest.mark.parametrize('code', CASES)
 def test_single_pack_does_not_load_other_spacy_packs(code, monkeypatch):
  import importlib
- from everwrap.redaction import PresidioRedactor
+ from evernote_harness.redaction import PresidioRedactor
  original=importlib.import_module
  loaded=[]
  def guarded(name,*args,**kwargs):

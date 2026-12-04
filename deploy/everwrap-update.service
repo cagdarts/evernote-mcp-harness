@@ -1,5 +1,5 @@
 [Unit]
-Description=Update the EverWrapMCP container from its public image
+Description=Update the Evernote MCP Harness container from its public image
 Wants=network-online.target docker.service
 After=network-online.target docker.service
 

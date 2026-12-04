@@ -4,7 +4,7 @@
 passphrase login, masked keyword and semantic search, block-list denial). The
 browser-based Evernote re-linking described below is deployed but has not yet been
 exercised in a live session; the SSH fallback has. This runs
-EverWrapMCP in one Docker container on a server you control, so claude.ai (web,
+Evernote MCP Harness in one Docker container on a server you control, so claude.ai (web,
 mobile and Desktop cloud chats) can use it as a custom connector while your
 computer is off. The local stdio setup in [INSTALL.md](INSTALL.md) is unchanged.
 
@@ -20,22 +20,22 @@ computer is off. The local stdio setup in [INSTALL.md](INSTALL.md) is unchanged.
 
 ## How it works
 
-`python -m everwrap.remote serve` serves the same tools over Streamable HTTP
+`python -m evernote_harness.remote serve` serves the same tools over Streamable HTTP
 at `https://<your-name>/mcp` and acts as its own OAuth authorization server:
 
 - claude.ai registers itself (dynamic client registration). Only redirect URIs on an
   allowlist are accepted (default: claude.ai and claude.com callbacks;
-  override with `EVERWRAP_ALLOWED_REDIRECTS`).
+  override with `EVERNOTE_HARNESS_ALLOWED_REDIRECTS`).
 - The login page asks for your passphrase (scrypt hash, minimum 16 characters).
   After 5 failures from one address within 15 minutes that address is refused; after
   30 failures in total, all logins pause until the window passes. nginx also limits
   `/login` to 10 requests per minute per address. Existing sessions keep working.
 - Registrations are capped in size and number; signed-in clients are never evicted.
 - Optional service token for the owner's own agent on the same server (e.g. a self-hosted
-  Hermes): set `EVERWRAP_SERVICE_TOKEN_HASH_FILE` to a file with the token's SHA-256 hex digest
+  Hermes): set `EVERNOTE_HARNESS_SERVICE_TOKEN_HASH_FILE` to a file with the token's SHA-256 hex digest
   (one per line, at most 4, `#` comments). That token gets the same scope, resource and
   read-only tools as an OAuth token, without the browser login. Only the digest is on the
-  EverWrap side; remove the line and restart to revoke it. Generate it on the server so it never
+  harness side; remove the line and restart to revoke it. Generate it on the server so it never
   passes through chat or a command line, e.g.
   `python3 -c 'import secrets,hashlib,os; t=secrets.token_urlsafe(32); os.umask(0o077); open("agent.token","w").write(t); open("service-tokens.sha256","w").write(hashlib.sha256(t.encode()).hexdigest()+"\n")'`.
 - Access tokens last 1 hour and are kept in memory; refresh tokens last 30 days, rotate
@@ -53,7 +53,7 @@ at `https://<your-name>/mcp` and acts as its own OAuth authorization server:
   1.5 GB memory limit, and ports published only on the host's loopback interface.
   Masking models run in a separate worker process that starts on the first request
   needing masking (about 5–20 s cold start) and exits after 15 idle minutes
-  (`EVERWRAP_REDACTION_WORKER_IDLE=900`), returning its memory. English + Turkish
+  (`EVERNOTE_HARNESS_REDACTION_WORKER_IDLE=900`), returning its memory. English + Turkish
   use about 1.1 GB while active and the server about 65 MB while idle. Startup runs
   a masking self-test in the worker, so a broken model still fails the health check.
 
@@ -82,9 +82,9 @@ the server manually.
 
 ## Deploy
 
-Replace `everwrap.example.com` with your name. Run as root on the server unless noted.
+Replace `evernote-harness.example.com` with your name. Run as root on the server unless noted.
 
-1. **DNS:** create an A (and optionally AAAA) record for `everwrap.example.com`
+1. **DNS:** create an A (and optionally AAAA) record for `evernote-harness.example.com`
    pointing to the server.
 2. **Image visibility:** after the first push to `main`, open the package settings for
    `everwrap` on GitHub and set visibility to public so the server can pull without a
@@ -97,7 +97,7 @@ Replace `everwrap.example.com` with your name. Run as root on the server unless 
    install -d -m 700 -o 10001 -g 10001 /etc/everwrap/config /var/lib/everwrap
    cp deploy/compose.yaml deploy/everwrap-update /opt/everwrap/
    cp deploy/everwrap-update.service deploy/everwrap-update.timer /etc/systemd/system/
-   printf 'EVERWRAP_PUBLIC_URL=https://everwrap.example.com\nEVERWRAP_IMAGE=ghcr.io/cagdarts/everwrapmcp:main\n' \
+   printf 'EVERNOTE_HARNESS_PUBLIC_URL=https://evernote-harness.example.com\nEVERWRAP_IMAGE=ghcr.io/cagdarts/everwrapmcp:main\n' \
      > /etc/everwrap/compose.env
    ```
 
@@ -106,9 +106,9 @@ Replace `everwrap.example.com` with your name. Run as root on the server unless 
    ```sh
    IMAGE=ghcr.io/cagdarts/everwrapmcp:main
    docker pull $IMAGE
-   docker run --rm $IMAGE python -m everwrap.remote generate-key > /etc/everwrap/credential.key
+   docker run --rm $IMAGE python -m evernote_harness.remote generate-key > /etc/everwrap/credential.key
    docker run --rm -it --user 0 -v /etc/everwrap:/out $IMAGE \
-     python -m everwrap.remote hash-passphrase --output /out/passphrase.hash
+     python -m evernote_harness.remote hash-passphrase --output /out/passphrase.hash
    chown 10001:10001 /etc/everwrap/credential.key /etc/everwrap/passphrase.hash
    chmod 400 /etc/everwrap/credential.key /etc/everwrap/passphrase.hash
    ```
@@ -121,7 +121,7 @@ Replace `everwrap.example.com` with your name. Run as root on the server unless 
    `languages` (the default image includes `en` and `tr`). Then
    `chown 10001:10001` and `chmod 400` it. It is reloaded on every call.
 6. **TLS and nginx:** obtain the certificate without letting certbot edit files:
-   `certbot certonly --nginx -d everwrap.example.com`. Then copy
+   `certbot certonly --nginx -d evernote-harness.example.com`. Then copy
    `deploy/nginx-everwrap.conf` to `/etc/nginx/sites-available/everwrap`, replace the
    example name, link it into `sites-enabled`, and run
    `nginx -t && systemctl reload nginx`. Port 80 only redirects to HTTPS. The app
@@ -136,17 +136,17 @@ Replace `everwrap.example.com` with your name. Run as root on the server unless 
    ```
 
 8. **Connect claude.ai:** Settings → Connectors → Add custom connector, URL
-   `https://everwrap.example.com/mcp`. Claude opens the EverWrapMCP login page; enter
+   `https://evernote-harness.example.com/mcp`. Claude opens the Evernote MCP Harness login page; enter
    your passphrase. On first use the browser continues to Evernote: approve **View**
    only. You return to Claude connected. This is a separate grant from your local
    Keychain one; don't copy local tokens to the server. Then test a read of the
    fictional note and a denial of a blocked ID before widening the policy.
 9. **Fallback sign-in over SSH** (only if the browser flow is unavailable). Forward the
    callback port with `ssh -L 8766:127.0.0.1:18766 root@your-server`, run
-   `docker exec -it everwrap python -m everwrap.connect` in that session, and open the
+   `docker exec -it everwrap python -m evernote_harness.connect` in that session, and open the
    printed link in your computer's browser.
 
-Keep direct Evernote connectors removed from claude.ai; they bypass this wrapper.
+Keep direct Evernote connectors removed from claude.ai; they bypass this harness.
 
 ## Operate
 

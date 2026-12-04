@@ -16,7 +16,7 @@ class ChunkedKeyring:
     chunk is written. Failed writes leave the previous credential usable.
     """
 
-    PREFIX = 'everwrap-chunks-v1:'
+    PREFIX = 'everwrap-chunks-v1:'  # Stored format marker; kept so saved credentials still load.
     CHUNK_SIZE = 1000
     MAX_BYTES = 65536
     MAX_CHUNKS = 88
@@ -109,4 +109,4 @@ def secure_keyring():
     if sys.platform == "darwin":
         from keyring.backends.macOS import Keyring
         return Keyring()
-    raise RuntimeError("EverWrapMCP requires Windows Credential Manager or macOS Keychain.")
+    raise RuntimeError("Evernote MCP Harness requires Windows Credential Manager or macOS Keychain.")

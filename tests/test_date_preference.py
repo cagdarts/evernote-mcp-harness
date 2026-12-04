@@ -2,10 +2,10 @@ import asyncio
 import json
 import pytest
 from mcp import Client
-from everwrap.live import ConfiguredService
-from everwrap.policy import SingleNotePolicy, InvalidPolicy
-from everwrap.redaction import get_redactor
-from everwrap.server import build_server
+from evernote_harness.live import ConfiguredService
+from evernote_harness.policy import SingleNotePolicy, InvalidPolicy
+from evernote_harness.redaction import get_redactor
+from evernote_harness.server import build_server
 from tests.test_live import Backend, ALLOWED, BLOCKED, response
 
 @pytest.mark.parametrize('value', ['false', 0, None, []])

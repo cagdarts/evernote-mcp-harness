@@ -1,10 +1,10 @@
 """Browser-based Evernote sign-in for the remote connector.
 
-After the owner passes the passphrase on the EverWrap login page, the browser can
+After the owner passes the passphrase on the Evernote MCP Harness login page, the browser can
 be sent to Evernote's consent page and back to `<base>/evernote/callback`, so no
 SSH tunnel is needed. The grant is stored through the same credential store the
 upstream client reads, so it refreshes exactly like a grant from
-`everwrap.connect`.
+`evernote_harness.connect`.
 
 Endpoints are fixed Evernote HTTPS URLs (not discovered at runtime). Only a
 read-only grant is accepted. The PKCE verifier and state never leave this
@@ -67,7 +67,7 @@ class EvernoteLinker:
             return stored
         async with self._http_factory() as http:
             response = await http.post(REGISTER_URL, json={
-                "client_name": "EverWrapMCP", "redirect_uris": [self.redirect_uri],
+                "client_name": "Evernote MCP Harness", "redirect_uris": [self.redirect_uri],
                 "token_endpoint_auth_method": "none", "scope": "read",
                 "grant_types": ["authorization_code", "refresh_token"],
                 "response_types": ["code"]})

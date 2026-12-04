@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from everwrap.redaction_worker import WorkerRedactor
-from everwrap.service import ProcessingBlocked
+from evernote_harness.redaction_worker import WorkerRedactor
+from evernote_harness.service import ProcessingBlocked
 
 pytestmark = pytest.mark.skipif(sys.platform == "win32", reason="worker runs in the Linux image; selectors cannot wait on pipes on Windows")
 
@@ -109,14 +109,14 @@ def test_concurrent_calls_are_serialized_and_answered_correctly(tmp_path):
 
 
 def test_redactor_for_selects_worker_only_when_configured(monkeypatch):
-    from everwrap import redaction
+    from evernote_harness import redaction
     monkeypatch.setattr(redaction, "get_redactor", lambda m, l: "in-process")
-    monkeypatch.delenv("EVERWRAP_REDACTION_WORKER_IDLE", raising=False)
+    monkeypatch.delenv("EVERNOTE_HARNESS_REDACTION_WORKER_IDLE", raising=False)
     assert redaction.redactor_for(False, ("en",)) == "in-process"
-    monkeypatch.setenv("EVERWRAP_REDACTION_WORKER_IDLE", "abc")
+    monkeypatch.setenv("EVERNOTE_HARNESS_REDACTION_WORKER_IDLE", "abc")
     with pytest.raises(ProcessingBlocked):
         redaction.redactor_for(False, ("en",))
-    monkeypatch.setenv("EVERWRAP_REDACTION_WORKER_IDLE", "60")
+    monkeypatch.setenv("EVERNOTE_HARNESS_REDACTION_WORKER_IDLE", "60")
     w = redaction.redactor_for(False, ("en",))
     try:
         assert type(w).__name__ == "WorkerRedactor" and w.idle_seconds == 60 and not w.running

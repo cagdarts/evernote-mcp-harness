@@ -1,6 +1,6 @@
 # Dependency review — 2026-09-17
 
-EverWrapMCP is Python, not npm. No npm package was added. We checked the actual
+Evernote MCP Harness is Python, not npm. No npm package was added. We checked the actual
 Python dependency graph with pip-audit 2.10.1 against its default PyPI advisory
 service. [Machine-readable installed-environment report](dependency-audit.json).
 
@@ -33,8 +33,8 @@ Sources:
 Audit reproduction (put the audit tool in a separate environment):
 
 ```sh
-uv pip freeze --python .venv/bin/python > /tmp/everwrap-installed.txt
-pip-audit -r /tmp/everwrap-installed.txt --no-deps --disable-pip
+uv pip freeze --python .venv/bin/python > /tmp/evernote-harness-installed.txt
+pip-audit -r /tmp/evernote-harness-installed.txt --no-deps --disable-pip
 ```
 
 `--no-deps` here audits an already complete installed dependency list, rather than

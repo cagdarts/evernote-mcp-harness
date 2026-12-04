@@ -33,7 +33,7 @@ directory inside the checkout on Windows.
 
 Create an Evernote note containing fictional names, an `example.org` email and
 a fake secret. Obtain its internal link and use its first note UUID. Edit the
-private `.everwrap-local.json`, preserving languages and any exclusions:
+private `.evernote-harness-local.json`, preserving languages and any exclusions:
 
 ```json
 {
@@ -50,12 +50,13 @@ not identify exclusions. Do not put private IDs or tokens in the repository.
 
 ```powershell
 $env:PYTHONPATH = Join-Path (Get-Location) 'src'
-& ./.venv/Scripts/python.exe -m everwrap.connect
+& ./.venv/Scripts/python.exe -m evernote_harness.connect
 ```
 
 Complete read-only Evernote consent in your browser on this computer. The callback
 listens on `127.0.0.1:8766`. Tokens and OAuth client information go to Windows
-Credential Manager under service `EverWrap:official-evernote-mcp`.
+Credential Manager under service `EvernoteHarness:official-evernote-mcp`. Entries saved
+before the rename, under `EverWrap:official-evernote-mcp`, are still read.
 
 Windows limits each credential blob to [2560 bytes](https://learn.microsoft.com/en-us/windows/win32/api/wincred/ns-wincred-credentialw).
 Large OAuth records are stored as bounded chunks, all encrypted by Credential
@@ -66,7 +67,7 @@ machine; no plaintext token file or roaming credential fallback is used. Existin
 single-record credentials are readable and migrate on their next update.
 
 Configure your MCP client with the absolute `.venv/Scripts/python.exe` path,
-arguments `-m everwrap.server`, and `PYTHONPATH` pointing to this checkout's `src`.
+arguments `-m evernote_harness.server`, and `PYTHONPATH` pointing to this checkout's `src`.
 The stdio process is started by the client; it is not an HTTP service.
 
 Verify discovery of all three safe tools, the synthetic note's redacted read,
@@ -89,7 +90,7 @@ retrieved without opening another consent page. English and Turkish synthetic
 masking checks also passed locally. These checks do not prove real-note retrieval
 or masking accuracy on every note.
 
-When a saved access token receives HTTP 401, EverWrap tries one refresh against
+When a saved access token receives HTTP 401, the harness tries one refresh against
 the stored credential's validated Evernote issuer before allowing the SDK's
 interactive setup flow. Temporary refresh failures preserve the saved grant;
 rejected refresh grants still require connection setup. Write access is never
@@ -105,7 +106,8 @@ write/read/delete a uniquely named fictional credential and verify policy ACLs
 after replacement. They never read existing credentials or Evernote notes.
 
 To remove this installation, first remove its MCP entry from your client, then
-remove only its `EverWrap:official-evernote-mcp` credentials and corresponding
-`EverWrap:official-evernote-mcp:chunks:` entries using Windows
+remove only its `EvernoteHarness:official-evernote-mcp` credentials and corresponding
+`EvernoteHarness:official-evernote-mcp:chunks:` entries (and the same entries under the
+older `EverWrap:official-evernote-mcp` name, if present) using Windows
 Credential Manager. Remove the checkout and its local models when no longer
 needed. Never clear unrelated credentials.

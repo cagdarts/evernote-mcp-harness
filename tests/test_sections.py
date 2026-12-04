@@ -6,12 +6,12 @@ import json
 import pytest
 from mcp import Client
 
-from everwrap.live import NoteService, ConfiguredService
-from everwrap.policy import AccessDenied
-from everwrap.redaction import get_redactor
-from everwrap.sections import heading_date, read_section, sections_from_markup
-from everwrap.server import build_server
-from everwrap.service import ProcessingBlocked
+from evernote_harness.live import NoteService, ConfiguredService
+from evernote_harness.policy import AccessDenied
+from evernote_harness.redaction import get_redactor
+from evernote_harness.sections import heading_date, read_section, sections_from_markup
+from evernote_harness.server import build_server
+from evernote_harness.service import ProcessingBlocked
 from tests.test_live import Backend, ALLOWED, BLOCKED, policy, response
 
 
@@ -99,13 +99,13 @@ def test_credential_spanning_many_windows_never_exposes_middle(redactor):
 
 
 def test_source_limit_and_selected_long_paragraph_fail_closed(redactor, monkeypatch):
-    monkeypatch.setenv('EVERWRAP_MAX_SOURCE_CHARS', '100000')
+    monkeypatch.setenv('EVERNOTE_HARNESS_MAX_SOURCE_CHARS', '100000')
     with pytest.raises(ProcessingBlocked):
         read_section('x' * 100001, redactor)
-    monkeypatch.setenv('EVERWRAP_MAX_SOURCE_CHARS', '5000000')
+    monkeypatch.setenv('EVERNOTE_HARNESS_MAX_SOURCE_CHARS', '5000000')
     with pytest.raises(ProcessingBlocked):
         read_section('x' * 100001, redactor)
-    monkeypatch.setenv('EVERWRAP_MAX_SOURCE_CHARS', 'oops')
+    monkeypatch.setenv('EVERNOTE_HARNESS_MAX_SOURCE_CHARS', 'oops')
     with pytest.raises(ProcessingBlocked):
         read_section('ok', redactor)
 

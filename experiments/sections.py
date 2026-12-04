@@ -3,8 +3,8 @@ import json
 import time
 from pathlib import Path
 
-from everwrap.redaction import get_redactor
-from everwrap.sections import read_section, sections_from_markup
+from evernote_harness.redaction import get_redactor
+from evernote_harness.sections import read_section, sections_from_markup
 
 
 def main():

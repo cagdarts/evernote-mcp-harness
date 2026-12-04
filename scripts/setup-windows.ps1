@@ -20,12 +20,12 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Live dependency installation failed.' }
     $env:PYTHONPATH = Join-Path $repoRoot 'src'
     $env:PATH = (Split-Path -Parent $uvExe) + [IO.Path]::PathSeparator + $env:PATH
-    & $pythonExe -m everwrap.init_policy
+    & $pythonExe -m evernote_harness.init_policy
     if ($LASTEXITCODE -ne 0) { throw 'Private policy initialization failed.' }
     if ($Languages) {
-        & $pythonExe -m everwrap.setup --languages @Languages
+        & $pythonExe -m evernote_harness.setup --languages @Languages
     } else {
-        & $pythonExe -m everwrap.setup
+        & $pythonExe -m evernote_harness.setup
     }
     if ($LASTEXITCODE -ne 0) { throw 'Language setup failed; access settings were preserved.' }
     Write-Host 'Runtime ready. New installations keep note access blocked. Follow docs/WINDOWS.md.'

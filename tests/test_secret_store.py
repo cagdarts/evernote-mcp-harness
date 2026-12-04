@@ -6,8 +6,8 @@ import os
 import pytest
 from cryptography.fernet import Fernet
 
-from everwrap.connect import EncryptedFileStore, KeychainStore, credential_store
-from everwrap.secret_store import EncryptedFile, SecretStoreError
+from evernote_harness.connect import EncryptedFileStore, KeychainStore, credential_store
+from evernote_harness.secret_store import EncryptedFile, SecretStoreError
 from mcp.shared.auth import OAuthClientInformationFull, OAuthToken
 
 
@@ -77,12 +77,12 @@ def test_file_store_keeps_read_only_tokens_and_client(tmp_path, key_file):
 
 
 def test_store_selection_is_explicit(tmp_path, key_file, monkeypatch):
-    monkeypatch.delenv("EVERWRAP_CREDENTIAL_KEY_FILE", raising=False)
-    monkeypatch.setattr("everwrap.connect.secure_keyring", lambda: object())
+    monkeypatch.delenv("EVERNOTE_HARNESS_CREDENTIAL_KEY_FILE", raising=False)
+    monkeypatch.setattr("evernote_harness.connect.secure_keyring", lambda: object())
     assert type(credential_store()) is KeychainStore
-    monkeypatch.setenv("EVERWRAP_CREDENTIAL_KEY_FILE", str(key_file))
-    monkeypatch.delenv("EVERWRAP_DATA_DIR", raising=False)
+    monkeypatch.setenv("EVERNOTE_HARNESS_CREDENTIAL_KEY_FILE", str(key_file))
+    monkeypatch.delenv("EVERNOTE_HARNESS_DATA_DIR", raising=False)
     with pytest.raises(RuntimeError):
         credential_store()
-    monkeypatch.setenv("EVERWRAP_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("EVERNOTE_HARNESS_DATA_DIR", str(tmp_path))
     assert type(credential_store()) is EncryptedFileStore

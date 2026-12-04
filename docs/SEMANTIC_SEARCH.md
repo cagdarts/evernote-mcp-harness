@@ -1,10 +1,10 @@
-# Meaning-based search through EverWrapMCP
+# Meaning-based search through Evernote MCP Harness
 
 `semantic_search_safe_notes` uses Evernote's own semantic search to retrieve
 related passages without downloading complete notes. It returns a bounded set
 of masked snippets and routing IDs, not an answer, a graph, or a complete history.
 
-Example: ask EverWrapMCP to find past notes about feeling stuck in a role that does
+Example: ask Evernote MCP Harness to find past notes about feeling stuck in a role that does
 not fit your strengths. Different wording and languages can produce different
 results. Relevant saved articles are not necessarily your own experiences.
 
@@ -22,7 +22,7 @@ The local policy must be `access_mode: "denylist"` and `content_mode: "redacted"
 Single-note mode and unredacted/disabled modes cannot invoke account-wide semantic
 search. No tool argument can override the local policy or masking preference.
 
-The wrapper requests up to three times the requested result count, capped at 50,
+The harness requests up to three times the requested result count, capped at 50,
 with keyword fallback disabled. It filters explicit blocks by canonical note ID
 before inspecting a row's score or passage. It validates permitted candidates,
 sorts them by score, and keeps the highest-scoring passage for each distinct note.
@@ -38,13 +38,13 @@ used with `read_safe_note` for more context; there is no automatic full-note fet
 Operational bounds: at most 250 upstream passage rows, 50 entries in the ignored
 raw hit map, 100,000 characters in any permitted passage, and 1,000,000 total
 permitted passage characters per response. Malformed/oversized data or redaction
-failure blocks the response. These are wrapper resource limits, not documented
+failure blocks the response. These are harness resource limits, not documented
 Evernote limits. Local policy is rechecked before returning any output.
 
 The `mask_dates` preference applies. Dates remain visible when it is false;
 other detected types remain masked. Snippets can contain titles, notebook labels,
 or OCR-derived text embedded by Evernote: all returned text passes through the
-same sanitizer. The wrapper does not request attachments separately.
+same sanitizer. The harness does not request attachments separately.
 
 ## Quality and privacy boundaries
 
@@ -60,7 +60,7 @@ same sanitizer. The wrapper does not request attachments separately.
   not a measured cross-language relevance benchmark. English/Turkish routing and
   Turkish NER improved readability in a later live repeat, but false positives
   and missed sensitive spans remain possible. See [masking details](REDACTION.md).
-- The block list controls export through EverWrapMCP. Evernote may already index
+- The block list controls export through Evernote MCP Harness. Evernote may already index
   blocked notes on its own servers; local filtering cannot undo that indexing.
 - Detection remains best-effort. No raw fallback, graph, or persistent note index
   is introduced by this feature.

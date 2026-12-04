@@ -1,10 +1,10 @@
-# Install EverWrapMCP
+# Install Evernote MCP Harness
 
-EverWrapMCP uses **macOS Keychain** or **Windows Credential Manager** for Evernote credentials.
+Evernote MCP Harness uses **macOS Keychain** or **Windows Credential Manager** for Evernote credentials.
 Windows support is experimental: start with the [PowerShell setup guide](WINDOWS.md).
 Native Linux and a one-click extension package are not supported by this build.
-Evernote’s remote MCP service does not impose this macOS restriction; the wrapper
-does. [Windows requirements and pitfalls](CLIENT_COMPATIBILITY.md#windows-upstream-compatibility-versus-wrapper-support).
+Evernote’s remote MCP service does not impose this macOS restriction; the harness
+does. [Windows requirements and pitfalls](CLIENT_COMPATIBILITY.md#windows-upstream-compatibility-versus-harness-support).
 The repository is public and MIT-licensed; collaborator access is not required.
 
 Not sure which client path you need? Read [the compatibility guide](CLIENT_COMPATIBILITY.md).
@@ -30,11 +30,11 @@ configurations point to it. Run later commands from this directory unless noted.
 For a **new checkout**, copy the example:
 
 ```sh
-cp single-note.example.json .everwrap-local.json
-chmod 600 .everwrap-local.json
+cp single-note.example.json .evernote-harness-local.json
+chmod 600 .evernote-harness-local.json
 ```
 
-Create a synthetic note in Evernote. Edit `.everwrap-local.json`, replacing the
+Create a synthetic note in Evernote. Edit `.evernote-harness-local.json`, replacing the
 placeholder with that note's GUID and setting `content_mode` to `redacted`:
 
 ```json
@@ -56,7 +56,7 @@ use `NOTE_GUID`, the first UUID after the shard. Keep actual IDs and links priva
 After configuring a valid private policy, run the interactive installer:
 
 ```sh
-PYTHONPATH=src .venv/bin/python -m everwrap.setup
+PYTHONPATH=src .venv/bin/python -m evernote_harness.setup
 ```
 
 Choose any combination of English (`en`), Turkish (`tr`), Spanish (`es`),
@@ -64,7 +64,7 @@ French (`fr`), and German (`de`). Include all languages used in mixed
 notes. For agent-driven setup, use the user's answer explicitly:
 
 ```sh
-PYTHONPATH=src .venv/bin/python -m everwrap.setup --languages en tr
+PYTHONPATH=src .venv/bin/python -m evernote_harness.setup --languages en tr
 ```
 
 For example, use `--languages es` for Spanish alone, or `--languages en fr de`
@@ -86,14 +86,14 @@ setup to change packs, then restart the MCP connection. Missing selected models
 block access. Running plain `uv sync` later removes optional model dependencies;
 rerun setup and reinstall `requirements-live.txt` afterward. Developers running the
 full regression suite can install all extras with `uv sync --all-extras`,
-install live dependencies, and download Turkish weights with `python -m everwrap.language`.
+install live dependencies, and download Turkish weights with `python -m evernote_harness.language`.
 
 ## Authenticate
 
-Authenticate the **wrapper**, not a separate direct Evernote connector:
+Authenticate the **harness**, not a separate direct Evernote connector:
 
 ```sh
-PYTHONPATH=src .venv/bin/python -m everwrap.connect
+PYTHONPATH=src .venv/bin/python -m evernote_harness.connect
 ```
 
 Approve read-only access in the browser. If it doesn't open, use the link printed
@@ -126,9 +126,9 @@ entries. Replace both absolute paths with your checkout location. You can run
 ```json
 {
   "mcpServers": {
-    "everwrap": {
+    "evernote-harness": {
       "command": "/ABSOLUTE/PATH/everwrapmcp/.venv/bin/python",
-      "args": ["-m", "everwrap.server"],
+      "args": ["-m", "evernote_harness.server"],
       "env": {
         "PYTHONPATH": "/ABSOLUTE/PATH/everwrapmcp/src"
       }
@@ -138,9 +138,9 @@ entries. Replace both absolute paths with your checkout location. You can run
 ```
 
 Save, then reopen Claude Desktop; it reads the file at startup and keeps the entry
-from then on. In **Settings → Developer**, `everwrap` should be listed as running.
+from then on. In **Settings → Developer**, `evernote-harness` should be listed as running.
 If it is missing, the file was rewritten before you quit; repeat with Claude Desktop
-closed. Check that EverWrapMCP exposes
+closed. Check that Evernote MCP Harness exposes
 `read_safe_note`, `search_safe_notes`, and `semantic_search_safe_notes`. This is local developer configuration,
 not an extension-directory listing or a remote connector URL.
 [Official local-server instructions](https://modelcontextprotocol.io/docs/develop/connect-local-servers).
@@ -149,10 +149,10 @@ sticks when edited while Claude Desktop is quit (see above).
 
 ## Claude Code
 
-With Claude Code installed, run from the EverWrapMCP checkout:
+With Claude Code installed, run from the Evernote MCP Harness checkout:
 
 ```sh
-claude mcp add --transport stdio --scope user everwrap --env "PYTHONPATH=$PWD/src" -- "$PWD/.venv/bin/python" -m everwrap.server
+claude mcp add --transport stdio --scope user evernote-harness --env "PYTHONPATH=$PWD/src" -- "$PWD/.venv/bin/python" -m evernote_harness.server
 ```
 
 Open Claude Code and use `/mcp` to inspect the connection. User scope keeps this
@@ -162,26 +162,26 @@ on macOS.
 
 ## ChatGPT
 
-**Advanced; not yet tested with EverWrapMCP.** ChatGPT can reach local stdio servers
+**Advanced; not yet tested with Evernote MCP Harness.** ChatGPT can reach local stdio servers
 through [Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels).
-EverWrapMCP does not provide a public HTTP endpoint.
+Evernote MCP Harness does not provide a public HTTP endpoint.
 
 1. In [Platform tunnel settings](https://platform.openai.com/settings/organization/tunnels),
    create a tunnel associated with your ChatGPT workspace. Obtain the necessary
    tunnel permissions, runtime API key, and `tunnel_id`.
 2. Install `tunnel-client` using the download linked in those settings. Supply
    `CONTROL_PLANE_API_KEY` in your shell; don't commit it. On the same Mac where
-   EverWrapMCP is authenticated, replace the ID and paths below:
+   Evernote MCP Harness is authenticated, replace the ID and paths below:
 
 ```sh
 tunnel-client init \
   --sample sample_mcp_stdio_local \
-  --profile everwrap \
+  --profile evernote-harness \
   --tunnel-id YOUR_TUNNEL_ID \
-  --mcp-command '/usr/bin/env "PYTHONPATH=/ABSOLUTE/PATH/everwrapmcp/src" "/ABSOLUTE/PATH/everwrapmcp/.venv/bin/python" -m everwrap.server'
+  --mcp-command '/usr/bin/env "PYTHONPATH=/ABSOLUTE/PATH/everwrapmcp/src" "/ABSOLUTE/PATH/everwrapmcp/.venv/bin/python" -m evernote_harness.server'
 
-tunnel-client doctor --profile everwrap --explain
-tunnel-client run --profile everwrap
+tunnel-client doctor --profile evernote-harness --explain
+tunnel-client run --profile evernote-harness
 ```
 
 Keep that process running. The tunnel setup above follows OpenAI's
@@ -194,15 +194,15 @@ Keep that process running. The tunnel setup above follows OpenAI's
    account and workspace policy.
    [Official connection steps](https://developers.openai.com/plugins/deploy/connect-chatgpt).
 
-Use the EverWrapMCP process as the tunnel target. Pointing ChatGPT directly at the
-Evernote MCP endpoint bypasses this wrapper's block list and redaction.
+Use the Evernote MCP Harness process as the tunnel target. Pointing ChatGPT directly at the
+Evernote MCP endpoint bypasses this harness's block list and redaction.
 
 ## Codex
 
 From the checkout, with the Codex CLI installed:
 
 ```sh
-codex mcp add everwrap --env "PYTHONPATH=$PWD/src" -- "$PWD/.venv/bin/python" -m everwrap.server
+codex mcp add evernote-harness --env "PYTHONPATH=$PWD/src" -- "$PWD/.venv/bin/python" -m evernote_harness.server
 ```
 
 Restart the MCP connection or Codex. The CLI registration and live stdio calls
@@ -212,13 +212,13 @@ have been verified in this project. This is separate from ChatGPT's tunnel setup
 
 Ask your client:
 
-> Use EverWrapMCP to read my synthetic test note by its configured GUID. Summarize
+> Use Evernote MCP Harness to read my synthetic test note by its configured GUID. Summarize
 > the returned text and tell me whether it contains masking placeholders.
 
 Confirm that the returned `content_mode` is `redacted` and the note body is plain
 text. Test a blocked ID too: it should return a static policy denial. No request
 should fetch the blocked note's body. Search may receive blocked metadata locally;
-EverWrapMCP discards that row before returning anything to the assistant.
+Evernote MCP Harness discards that row before returning anything to the assistant.
 
 ## Allow more notes
 
@@ -236,7 +236,7 @@ with exclusions:
 Replace the placeholder with your own blocked UUID. Use `[]` only if you intend
 no explicit exclusions. The list supports up to 16 UUIDs. An explicit block always
 wins. Never paste actual IDs, account links, tokens, or note text into commits or
-issues. `.everwrap-local.json` must stay both ignored and untracked.
+issues. `.evernote-harness-local.json` must stay both ignored and untracked.
 
 The server reloads policy on each call; code changes require a server restart.
 `blocked` disables content access. `unredacted` intentionally skips masking and
@@ -249,11 +249,11 @@ returns original permitted text. Client tool arguments cannot change these modes
 | Python/module not found | Use absolute paths; reinstall `requirements-live.txt` after any `uv sync`. |
 | Configuration error | Replace placeholder UUIDs and validate local JSON. |
 | Content blocked | Check `content_mode`, runtime/model installation, and the local OAuth setup. There is no raw fallback. |
-| Sign-in fails | Retry `everwrap.connect`; check network access and localhost port 8766. |
+| Sign-in fails | Retry `evernote_harness.connect`; check network access and localhost port 8766. |
 | Old tool descriptions | Restart the MCP process; refresh the ChatGPT connection if applicable. |
 | Tunnel not visible | Check workspace association and tunnel permissions in the official tunnel guide. |
 
-Keep direct Evernote connectors removed when the wrapper should be the only note
+Keep direct Evernote connectors removed when the harness should be the only note
 interface. This does not prevent bypass by an agent that can modify local code or
 access credentials. Masking is best-effort; processed text is sent to your AI
 provider. Read [redaction limits](REDACTION.md) before using personal notes.

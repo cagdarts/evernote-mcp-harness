@@ -9,13 +9,13 @@ tried as fallbacks.
 
 Reference: https://dev.evernote.com/legacy/doc/articles/note_links
 
-The wrapper now supports two explicit access modes:
+The harness now supports two explicit access modes:
 
 - `single_note`: only the locally configured `allowed_note_id` is permitted.
 - `denylist`: all note IDs are permitted except `blocked_note_ids`.
 
 Denial takes precedence in both modes. The block list allows up to 16 UUIDs and
-remains in the ignored `.everwrap-local.json`. Actual IDs and note links must not
+remains in the ignored `.evernote-harness-local.json`. Actual IDs and note links must not
 appear in fixtures, Markdown, logs, screenshots, issues, or commits. The committed
 example contains a placeholder and an empty block list only.
 
@@ -40,7 +40,7 @@ MCP boundaries, live-adapter argument mapping, and unredacted-mode handling:
 - Reads reject mismatched upstream identity, malformed fields, and oversized text.
 - Unselected upstream fields, error text, and resources do not reach MCP output.
 - Policy reload takes effect on the next call; a change during a call blocks output.
-- Only the two wrapper tools are exposed, without prompts or resources.
+- Only the two harness tools are exposed, without prompts or resources.
 - Real Presidio processes allowed titles, bodies, and search snippets.
 - ENML/HTML attributes are dropped; split visible text is joined before detection.
 - Redacted search omits timestamps. Redactor failures never fall back to raw text.
@@ -78,7 +78,7 @@ was not printed. The block list remains local and is enforced before full reads.
 
 ## Boundaries and remaining work
 
-The wrapper never requests a blocked note body. Upstream search can return blocked
+The harness never requests a blocked note body. Upstream search can return blocked
 metadata/snippets to the local process, where the whole row is discarded before
 cloud output. This does not restrict the upstream OAuth grant itself or prevent
 a separate client from accessing the same account.

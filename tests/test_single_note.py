@@ -5,8 +5,8 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
-from everwrap.policy import AccessDenied, InvalidPolicy, SingleNotePolicy
-from everwrap.service import ProcessingBlocked, RawNote, SingleNoteService
+from evernote_harness.policy import AccessDenied, InvalidPolicy, SingleNotePolicy
+from evernote_harness.service import ProcessingBlocked, RawNote, SingleNoteService
 
 
 ALLOWED = "11111111-1111-4111-8111-111111111111"

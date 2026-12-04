@@ -1,7 +1,7 @@
 """Run the masking models in an on-demand child process that exits when idle.
 
 The server process never imports PyTorch, spaCy or Presidio. The first request
-that needs masking starts `python -m everwrap.redaction_worker`, which loads the
+that needs masking starts `python -m evernote_harness.redaction_worker`, which loads the
 models and answers length-prefixed JSON frames over its stdin/stdout. After
 `idle_seconds` without requests the child is stopped, so its memory is returned
 to the operating system instead of drifting into swap.
@@ -63,7 +63,7 @@ class WorkerRedactor:
         self.languages = tuple(languages)
         self.idle_seconds = idle_seconds
         self.timeout = timeout
-        self._command = command or [sys.executable, "-m", "everwrap.redaction_worker",
+        self._command = command or [sys.executable, "-m", "evernote_harness.redaction_worker",
                                     "1" if mask_dates else "0", ",".join(self.languages)]
         self._lock = threading.Lock()
         self._process = None

@@ -1,4 +1,4 @@
-# Single-owner EverWrapMCP remote connector. Copy to /opt/everwrap/compose.yaml.
+# Single-owner Evernote MCP Harness remote connector. Copy to /opt/everwrap/compose.yaml.
 # Real values live only on the server in /etc/everwrap/ (see docs/REMOTE.md):
 #   compose.env        EVERWRAP_PUBLIC_URL, EVERWRAP_IMAGE (pinned digest)
 #   credential.key     Fernet key (outside the data directory)
@@ -13,7 +13,7 @@ services:
     environment:
       EVERWRAP_PUBLIC_URL: ${EVERWRAP_PUBLIC_URL:?set EVERWRAP_PUBLIC_URL in /etc/everwrap/compose.env}
       # Optional: digests of service tokens for the owner's own agent (docs/REMOTE.md).
-      # EVERWRAP_SERVICE_TOKEN_HASH_FILE: /config/service-tokens.sha256
+      # EVERNOTE_HARNESS_SERVICE_TOKEN_HASH_FILE: /config/service-tokens.sha256
     ports:
       - "127.0.0.1:8790:8000"    # nginx proxies the public HTTPS name here
       - "127.0.0.1:18766:8766"   # Evernote sign-in callback, reached only via SSH tunnel

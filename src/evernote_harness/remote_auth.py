@@ -29,7 +29,7 @@ from mcp.server.auth.provider import (
 )
 from mcp.shared.auth import OAuthClientInformationFull, OAuthToken
 
-SCOPE = "everwrap"
+SCOPE = "everwrap"  # Kept from before the rename: issued connector tokens carry it.
 ACCESS_TTL = 3600
 REFRESH_TTL = 30 * 86400
 CODE_TTL = 300
@@ -368,7 +368,7 @@ def _page_with(body: str, status: int = 200, headers: dict | None = None) -> HTM
     document = (
         "<!doctype html><html lang=en><head><meta charset=utf-8>"
         "<meta name=viewport content='width=device-width,initial-scale=1'>"
-        "<title>EverWrapMCP sign-in</title><style>"
+        "<title>Evernote MCP Harness sign-in</title><style>"
         "body{font:16px/1.5 system-ui,sans-serif;max-width:28rem;margin:3rem auto;padding:0 1rem}"
         "input,button{font:inherit;width:100%;padding:.6rem;margin:.4rem 0;box-sizing:border-box}"
         ".warn{background:#fff4d6;padding:.6rem;border-radius:6px}"
@@ -396,9 +396,9 @@ def login_routes(provider: SingleUserAuthProvider) -> list[Route]:
                         "style=width:auto> Also reconnect Evernote</label>")
         note = f"<p role=alert><strong>{html.escape(message)}</strong></p>" if message else ""
         return _page(
-            "<h1>EverWrapMCP</h1>"
+            "<h1>Evernote MCP Harness</h1>"
             f"<p><strong>{name}</strong> ({host}) is asking to read your Evernote notes "
-            "through this private EverWrapMCP server.</p>"
+            "through this private Evernote MCP Harness server.</p>"
             "<p class=warn>Continue only if you just started this connection yourself. "
             "Access goes to the Claude account that started the request.</p>" + note +
             "<form method=post action=/login>"

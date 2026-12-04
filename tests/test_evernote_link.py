@@ -12,15 +12,15 @@ from cryptography.fernet import Fernet
 from mcp import Client
 from mcp.shared.auth import OAuthToken
 
-from everwrap import upstream
-from everwrap.connect import EncryptedFileStore
-from everwrap.evernote_link import (AUTHORIZE_URL, EVERNOTE_ISSUER, EVERNOTE_RESOURCE,
+from evernote_harness import upstream
+from evernote_harness.connect import EncryptedFileStore
+from evernote_harness.evernote_link import (AUTHORIZE_URL, EVERNOTE_ISSUER, EVERNOTE_RESOURCE,
                                     EvernoteLinker)
-from everwrap.server import build_server
-from everwrap.service import EvernoteSignInRequired, ProcessingBlocked
+from evernote_harness.server import build_server
+from evernote_harness.service import EvernoteSignInRequired, ProcessingBlocked
 from tests.test_remote import (BASE, PASSPHRASE, REDIRECT, FictionalService, make_provider,
                                pkce, register, run_with_client, start_authorization)
-from everwrap.remote import build_app
+from evernote_harness.remote import build_app
 
 
 class FakeEvernote:
@@ -273,8 +273,8 @@ def test_other_failures_keep_their_messages():
 def test_upstream_tool_errors_get_a_static_unavailable_message(tool, arguments, hint):
     """Evernote's own error text is never returned; the client learns it is transient."""
     from types import SimpleNamespace
-    from everwrap.live import NoteService
-    from everwrap.policy import SingleNotePolicy
+    from evernote_harness.live import NoteService
+    from evernote_harness.policy import SingleNotePolicy
 
     canary = "SYNTHETIC_UPSTREAM_DETAIL_DO_NOT_RETURN"
     failed = SimpleNamespace(is_error=True, structured_content=None,

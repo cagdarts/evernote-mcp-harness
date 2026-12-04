@@ -5,10 +5,10 @@ import asyncio
 import pytest
 from mcp import Client
 
-from everwrap.live import NoteService
-from everwrap.policy import AccessDenied
-from everwrap.server import build_server
-from everwrap.service import ProcessingBlocked
+from evernote_harness.live import NoteService
+from evernote_harness.policy import AccessDenied
+from evernote_harness.server import build_server
+from evernote_harness.service import ProcessingBlocked
 from tests.test_live import ALLOWED, BLOCKED, Backend, hit, policy, response
 
 PRODUCT = "33333333-3333-4333-8333-333333333333"

@@ -1,9 +1,9 @@
 [project]
-name = "everwrap"
+name = "evernote-mcp-harness"
 version = "0.0.1"
 license = "MIT"
 license-files = ["LICENSE"]
-description = "EverWrapMCP: local note blocking and sensitive-data masking for Evernote MCP"
+description = "Evernote MCP Harness: a read-only harness for Evernote's official MCP with bounded reads, tool routing, a note block list and local masking"
 requires-python = ">=3.12,<3.14"
 dependencies = [
     "presidio-analyzer",

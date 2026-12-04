@@ -4,7 +4,7 @@ import sys
 import time
 
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "src"))
-from everwrap.redaction_worker import _read_frame, _write_frame
+from evernote_harness.redaction_worker import _read_frame, _write_frame
 
 mode = sys.argv[1]
 out = os.fdopen(os.dup(sys.stdout.fileno()), "wb")

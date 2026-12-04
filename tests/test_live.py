@@ -8,11 +8,11 @@ from types import SimpleNamespace
 import pytest
 from mcp import Client
 
-from everwrap.live import ConfiguredService, UnredactedNoteService
-from everwrap.policy import AccessDenied, InvalidPolicy, SingleNotePolicy
-from everwrap.server import build_server
-from everwrap.service import ProcessingBlocked
-from everwrap.upstream import OfficialBackend
+from evernote_harness.live import ConfiguredService, UnredactedNoteService
+from evernote_harness.policy import AccessDenied, InvalidPolicy, SingleNotePolicy
+from evernote_harness.server import build_server
+from evernote_harness.service import ProcessingBlocked
+from evernote_harness.upstream import OfficialBackend
 
 
 ALLOWED = "11111111-1111-4111-8111-111111111111"

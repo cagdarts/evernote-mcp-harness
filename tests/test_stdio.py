@@ -15,9 +15,9 @@ def test_subprocess_tool_discovery_and_blocked_read():
     program = '''
 import asyncio
 from mcp.server.stdio import stdio_server
-from everwrap.policy import SingleNotePolicy
-from everwrap.server import build_server
-from everwrap.service import SingleNoteService
+from evernote_harness.policy import SingleNotePolicy
+from evernote_harness.server import build_server
+from evernote_harness.service import SingleNoteService
 class NoFetch:
     async def get_note(self, note_id):
         raise AssertionError("Offline test must never fetch a note")

@@ -7,7 +7,7 @@ import httpx2
 import pytest
 from mcp.shared.auth import OAuthClientInformationFull, OAuthClientMetadata, OAuthToken
 
-from everwrap.connect import ReadOnlyOAuthProvider, require_read_only
+from evernote_harness.connect import ReadOnlyOAuthProvider, require_read_only
 
 ISSUER = "https://accounts.evernote.com"
 SERVER = "https://mcp.evernote.com/mcp"

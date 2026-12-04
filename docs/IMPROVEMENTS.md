@@ -127,7 +127,7 @@ model revisions, safetensors-only loading, no remote model code and no runtime
 downloads. Test clean installation, rollback, offline startup and supported client
 compatibility; documentation alone does not verify a client integration.
 
-The wrapper is a boundary for its own tools, not an OS sandbox. A separately
+The harness is a boundary for its own tools, not an OS sandbox. A separately
 connected raw Evernote integration or other access route can bypass it. Account
 permissions, local policy file access and client setup are separate controls.
 Search block filtering protects what reaches the client; it does not prevent
@@ -210,8 +210,8 @@ Compare three options:
 
 | Option | User benefit | Tradeoff |
 | --- | --- | --- |
-| Local wrapper with an authenticated remote connection | Keep masking on the user's device while connecting a remote AI client. | The device must stay online; secure connectivity and client compatibility still need testing. |
-| Self-hosted, single-user instance | Run the wrapper on a server the user controls, with an always-on connection. | The user operates and updates the server; raw allowed-note content and credentials are processed there. |
+| Local harness with an authenticated remote connection | Keep masking on the user's device while connecting a remote AI client. | The device must stay online; secure connectivity and client compatibility still need testing. |
+| Self-hosted, single-user instance | Run the harness on a server the user controls, with an always-on connection. | The user operates and updates the server; raw allowed-note content and credentials are processed there. |
 | Managed hosting | Minimize installation and model maintenance for users. | The hosting operator becomes an additional trust boundary and processes raw allowed-note content before masking. |
 
 Prefer evaluating single-user self-hosting first. Keep local installation as an
@@ -285,4 +285,4 @@ Before implementing writes, verify the official upstream tool and OAuth scopes.
 Require a concrete change preview and user approval, enforce exclusions before
 both reads and writes, detect concurrent edits, and provide a recovery strategy.
 Never write masked placeholders back into the source note by accident. Do not
-represent upstream edit capability as already supported by EverWrapMCP.
+represent upstream edit capability as already supported by Evernote MCP Harness.

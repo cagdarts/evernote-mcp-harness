@@ -2,7 +2,7 @@
 
 import pytest
 
-from everwrap.credentials import ChunkedKeyring
+from evernote_harness.credentials import ChunkedKeyring
 
 
 class Vault:

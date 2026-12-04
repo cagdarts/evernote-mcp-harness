@@ -1,6 +1,6 @@
 # Large notes: local selection, bounded masked output
 
-EverWrapMCP previously rejected note bodies above 100,000 characters, including
+Evernote MCP Harness previously rejected note bodies above 100,000 characters, including
 formatting. That arbitrary whole-note bound is replaced in **redacted mode** by
 local section selection and masked pages. The block list always wins, before fetch.
 
@@ -13,7 +13,7 @@ local section selection and masked pages. The block list always wins, before fet
 
 Selection is deterministic local code, not a cloud model, embedding service, or
 LLM summary. The official upstream get-note call still downloads the complete
-permitted note into the local wrapper. This change reduces local NLP work and
+permitted note into the local harness. This change reduces local NLP work and
 outbound text; it does not eliminate Evernote network latency or guarantee a
 particular token count. The model is loaded once per server process. There is no
 persistent note cache, raw-text log, or local index.
@@ -53,7 +53,7 @@ dates and times in text. Raw dates are not returned as separate metadata.
 ## Resource and privacy boundaries
 
 - Default source ceiling: 5,000,000 characters of markup, checked before parsing.
-  Operators can set local environment variable `EVERWRAP_MAX_SOURCE_CHARS` between
+  Operators can set local environment variable `EVERNOTE_HARNESS_MAX_SOURCE_CHARS` between
   100,000 and 20,000,000. This is an operational choice, not an Evernote limit or
   an established security standard. Larger values need local performance testing.
 - Sections target 8,000 characters and preserve paragraphs and date headings.
@@ -86,5 +86,5 @@ not a universal latency benchmark. Startup and Evernote network time are exclude
 model load time is reported separately. Output character counts are measured;
 model-token counts are not.
 
-After updating an installation, restart its EverWrapMCP connection/client so
+After updating an installation, restart its Evernote MCP Harness connection/client so
 it loads the new tool schema and server code.

@@ -30,7 +30,7 @@ async def official_client():
     auth = ReadOnlyOAuthProvider(
         server_url=SERVER_URL,
         client_metadata=OAuthClientMetadata(
-            client_name="EverWrapMCP",
+            client_name="Evernote MCP Harness",
             redirect_uris=[AnyUrl(CALLBACK_URL)],
             token_endpoint_auth_method="none", scope="read",
         ),

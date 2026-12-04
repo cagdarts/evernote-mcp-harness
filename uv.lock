@@ -378,7 +378,7 @@ wheels = [
 ]
 
 [[package]]
-name = "everwrap"
+name = "evernote-mcp-harness"
 version = "0.0.1"
 source = { virtual = "." }
 dependencies = [

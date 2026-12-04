@@ -50,7 +50,7 @@ generic placeholder. Returned note bodies use `content_format: "plain_text"` and
 Any invalid input, detector error, missing model, failed anonymization, malformed
 result, or changed policy blocks the entire tool response. There is no raw fallback.
 The server suppresses library logging and returns static errors, not exception
-text or detected values. Intermediate raw data stays in the wrapper's memory.
+text or detected values. Intermediate raw data stays in the harness's memory.
 
 ## Coverage and limits
 
@@ -76,7 +76,7 @@ The Turkish model is `akdeniz27/bert-base-turkish-cased-ner`, revision
 `99995f7d2be4b3a28c74f0d36ee97f8c04ee0571` (MIT). Install it explicitly with
 the [language-pack installer](INSTALL.md#choose-language-packs). Runtime loads only local
 safetensors weights, forbids remote code, and makes no inference network requests.
-Model artifacts live outside the repository under `~/.cache/everwrap/`.
+Model artifacts live outside the repository under `~/.cache/evernote-harness/`.
 Selected models stay resident; first initialization is slower than warm
 requests. There are no additional LLM tokens for this local masking step.
 See [dependency review](DEPENDENCY_SECURITY.md) for the dated audit and its limits.

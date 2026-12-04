@@ -1,6 +1,6 @@
 """Synthetic language-routing, readability and privacy regressions."""
 import pytest
-from everwrap.redaction import get_redactor
+from evernote_harness.redaction import get_redactor
 
 @pytest.mark.parametrize('text', [
     'İşimde sıkışmış hissediyorum ve yeteneklerime uygun bir rol arıyorum.',
@@ -33,7 +33,7 @@ def test_long_turkish_sentence_tail_is_analyzed():
 
 def test_ambiguous_language_is_withheld():
     from types import SimpleNamespace
-    from everwrap.language import LanguageAwareAnalyzer
+    from evernote_harness.language import LanguageAwareAnalyzer
     analyzer = object.__new__(LanguageAwareAnalyzer)
     analyzer.detector = SimpleNamespace(compute_language_confidence_values=lambda _: [])
     assert analyzer.languages('Alex') == ()
@@ -41,8 +41,8 @@ def test_ambiguous_language_is_withheld():
 
 def test_detector_failure_does_not_expose_input():
     from types import SimpleNamespace
-    from everwrap.language import LanguageAwareAnalyzer
-    from everwrap.service import ProcessingBlocked
+    from evernote_harness.language import LanguageAwareAnalyzer
+    from evernote_harness.service import ProcessingBlocked
     analyzer = object.__new__(LanguageAwareAnalyzer)
     def broken(text):
         raise RuntimeError(text)
@@ -55,7 +55,7 @@ def test_detector_failure_does_not_expose_input():
 def test_missing_turkish_model_fails_closed(tmp_path, monkeypatch):
     import en_core_web_md
     from presidio_analyzer import AnalyzerEngine
-    from everwrap import language
+    from evernote_harness import language
     monkeypatch.setattr(language, 'MODEL_PATH', tmp_path / 'missing')
     with pytest.raises((OSError, ValueError)):
         language.LanguageAwareAnalyzer(AnalyzerEngine(), en_core_web_md.load())

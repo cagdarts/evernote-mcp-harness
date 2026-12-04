@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from experiments.baseline import CASES as BASELINE_CASES
-from everwrap.redaction import get_redactor
+from evernote_harness.redaction import get_redactor
 
 
 CASES = [*BASELINE_CASES,

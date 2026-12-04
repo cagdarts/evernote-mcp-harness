@@ -1,6 +1,6 @@
 # Choosing the right retrieval tool
 
-EverWrapMCP exposes four tools. Their descriptions and MCP server instructions
+Evernote MCP Harness exposes four tools. Their descriptions and MCP server instructions
 explain which to choose; the client model makes the decision. There is no hidden
 server-side classifier, automatic fan-out, or promise that every client obeys
 these instructions. Access control and masking are enforced in server code.
@@ -15,7 +15,7 @@ these instructions. Access control and masking are enforced in server code.
 
 Notebook names users say rarely match the stored name exactly (language, emoji,
 nesting), so the model lists notebooks, picks the intended one, and passes its id.
-EverWrap builds the notebook filter itself from that validated id; the query may be
+The harness builds the notebook filter itself from that validated id; the query may be
 empty to list the notebook's notes. The block list still applies to every result.
 Notebook listing is unavailable in single-note mode, and semantic search cannot be
 limited to a notebook.

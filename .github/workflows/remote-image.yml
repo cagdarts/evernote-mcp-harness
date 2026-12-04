@@ -20,7 +20,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements-live.txt pytest
       - run: >-
-          python -m pytest -q tests/test_remote.py tests/test_secret_store.py tests/test_evernote_link.py tests/test_notebooks.py tests/test_redaction_worker.py
+          python -m pytest -q tests/test_remote.py tests/test_secret_store.py tests/test_evernote_link.py tests/test_notebooks.py tests/test_redaction_worker.py tests/test_names.py
           tests/test_connect.py tests/test_oauth_refresh.py tests/test_server.py
           tests/test_live.py tests/test_stdio.py
 
@@ -35,38 +35,38 @@ jobs:
         with:
           context: .
           load: true
-          tags: everwrap:ci
+          tags: evernote-harness:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Smoke test with fictional secrets and masking models loaded
         run: |
           set -eu
           work=$(mktemp -d); mkdir -p "$work/config" "$work/data"
-          docker run --rm --entrypoint python everwrap:ci -m everwrap.remote generate-key > "$work/key"
-          docker run --rm --entrypoint python everwrap:ci -c \
-            "from everwrap.remote_auth import hash_passphrase; print(hash_passphrase('ci-only fictional passphrase'))" > "$work/hash"
+          docker run --rm --entrypoint python evernote-harness:ci -m evernote_harness.remote generate-key > "$work/key"
+          docker run --rm --entrypoint python evernote-harness:ci -c \
+            "from evernote_harness.remote_auth import hash_passphrase; print(hash_passphrase('ci-only fictional passphrase'))" > "$work/hash"
           echo '{"access_mode":"denylist","content_mode":"redacted","languages":["en","tr"]}' > "$work/config/policy.json"
-          docker run --rm --entrypoint python everwrap:ci -c \
+          docker run --rm --entrypoint python evernote-harness:ci -c \
             "import torch; assert torch.__version__.endswith('+cpu'), torch.__version__"
           sudo chown -R 10001:10001 "$work"
           docker run -d --name smoke --read-only --tmpfs /tmp --cap-drop ALL \
             --security-opt no-new-privileges:true --memory 1536m -p 127.0.0.1:8790:8000 \
-            -e EVERWRAP_PUBLIC_URL=https://everwrap.example.test \
+            -e EVERNOTE_HARNESS_PUBLIC_URL=https://evernote-harness.example.test \
             -v "$work/data:/data" -v "$work/config:/config:ro" \
             -v "$work/key:/run/secrets/credential_key:ro" \
-            -v "$work/hash:/run/secrets/passphrase_hash:ro" everwrap:ci
+            -v "$work/hash:/run/secrets/passphrase_hash:ro" evernote-harness:ci
           for i in $(seq 1 60); do
             [ "$(curl -fsS http://127.0.0.1:8790/healthz || true)" = ok ] && break
             if [ "$(docker inspect -f '{{.State.Running}}' smoke)" != true ]; then docker logs smoke; exit 1; fi
             sleep 5
           done
           [ "$(curl -fsS http://127.0.0.1:8790/healthz)" = ok ]
-          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Host: everwrap.example.test' \
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Host: evernote-harness.example.test' \
             -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
             -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' http://127.0.0.1:8790/mcp)
           [ "$code" = 401 ]
           docker stats --no-stream --format 'Memory after warm-up: {{.MemUsage}}' smoke | tee -a "$GITHUB_STEP_SUMMARY"
-          docker image ls everwrap:ci --format 'Image size: {{.Size}}' | tee -a "$GITHUB_STEP_SUMMARY"
+          docker image ls evernote-harness:ci --format 'Image size: {{.Size}}' | tee -a "$GITHUB_STEP_SUMMARY"
           docker rm -f smoke
 
   publish:

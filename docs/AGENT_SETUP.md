@@ -1,8 +1,8 @@
 # Agent-assisted setup
 
-This guide is for a local coding agent helping a new user install EverWrapMCP. Read
+This guide is for a local coding agent helping a new user install Evernote MCP Harness. Read
 [INSTALL.md](INSTALL.md) for commands and client configuration. Do not claim an
-integration is verified until the target client actually calls the wrapper.
+integration is verified until the target client actually calls the harness.
 
 Use the [fictional onboarding and before/after examples](ONBOARDING.md#what-onboarding-looks-like)
 to explain the experience. Example assistant answers are illustrations: never
@@ -15,7 +15,7 @@ report them as successful checks without actual tool evidence.
   another client or expose a public server to make an unsupported setup work.
 - Use a stable checkout location chosen with the user's context. Record absolute
   paths for client registration. Do not put a checkout in a disposable temp folder.
-- Inspect existing configuration before changing it. Merge the EverWrapMCP entry;
+- Inspect existing configuration before changing it. Merge the Evernote MCP Harness entry;
   preserve unrelated servers and never overwrite an existing private policy.
 - The repository is public and its original code is MIT-licensed. It is a
   preview release; do not claim a packaged one-click release exists.
@@ -29,7 +29,7 @@ Never restrict the question to Turkish and English. Accept free-text selections.
 Offer English, Turkish, Spanish, French, German, or any combination. Ask about
 other languages too so gaps are visible.
 Use an answer already supplied by the user; do not ask repeatedly. After creating
-or validating the private policy, run `everwrap.setup --languages` followed by the selected codes (`en tr es fr de`) using the checkout's Python and PYTHONPATH as shown in INSTALL.md.
+or validating the private policy, run `evernote_harness.setup --languages` followed by the selected codes (`en tr es fr de`) using the checkout's Python and PYTHONPATH as shown in INSTALL.md.
 The installer downloads selected packs, runs fictional checks and writes the local
 `languages` setting only after success. Preserve all exclusions and access settings.
 This setting is not a per-request tool argument. Existing policies default to English and Turkish.
@@ -67,14 +67,14 @@ block list from no response. A user can explicitly choose no exclusions.
 3. Keep the policy file private (mode 600 on macOS; protected owner/System DACL on Windows), ignored and untracked. Preserve any
    existing block list. Policy changes must reflect the user's requested scope;
    passing a test is not authorization to enable account-wide access.
-4. Run the wrapper's read-only OAuth flow. The user completes the browser sign-in
+4. Run the harness's read-only OAuth flow. The user completes the browser sign-in
    and consent. Do not request credentials in chat, copy tokens into configuration,
    or print credential-store contents. Never authenticate a direct Evernote connector as a
-   fallback for the wrapper.
-5. Register EverWrapMCP using the chosen client's instructions and absolute paths.
+   fallback for the harness.
+5. Register Evernote MCP Harness using the chosen client's instructions and absolute paths.
    Confirm which reload/restart action is available; do not invent an MCP restart
    command. If another direct Evernote route exists, explain that it bypasses the
-   wrapper and help the user disable it within their authorized setup scope.
+   harness and help the user disable it within their authorized setup scope.
 
 ## Verify before calling setup complete
 

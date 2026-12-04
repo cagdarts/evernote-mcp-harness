@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from everwrap.redaction import get_redactor
-from everwrap.redaction_worker import WorkerRedactor
+from evernote_harness.redaction import get_redactor
+from evernote_harness.redaction_worker import WorkerRedactor
 
 pytestmark = pytest.mark.skipif(sys.platform == "win32", reason="worker runs in the Linux image")
 

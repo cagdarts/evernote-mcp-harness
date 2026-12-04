@@ -5,9 +5,12 @@
 __pycache__/
 .pytest_cache/
 .DS_Store
+.evernote-harness-local.json
 .everwrap-local.json
 .models/
 .tools/
+.evernote-harness-policy-*
 .everwrap-policy-*
+.evernote-harness-store-*
 .test-tmp/
 pytest-cache-files-*/

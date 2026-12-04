@@ -7,9 +7,9 @@ import sys
 from types import SimpleNamespace
 
 import pytest
-from everwrap.policy import SingleNotePolicy, InvalidPolicy
-from everwrap.setup import save_languages, main
-from everwrap.redaction import get_redactor
+from evernote_harness.policy import SingleNotePolicy, InvalidPolicy
+from evernote_harness.setup import save_languages, main
+from evernote_harness.redaction import get_redactor
 
 @pytest.mark.parametrize('value', [[], ['it'], ['en','en'], 'en', None, [42]])
 def test_invalid_language_policy(tmp_path, value):
@@ -53,7 +53,7 @@ def test_policy_update_preserves_private_settings(tmp_path):
 
 @pytest.mark.parametrize('languages, forbidden', [(('en',), ('transformers','torch')), (('tr',), ('en_core_web_md', 'en_core_web_lg'))])
 def test_disabled_pack_is_not_imported(monkeypatch, languages, forbidden):
-    from everwrap.redaction import PresidioRedactor
+    from evernote_harness.redaction import PresidioRedactor
     original = builtins.__import__
     def guarded(name, *args, **kwargs):
         if name.split('.')[0] in forbidden:
@@ -64,7 +64,7 @@ def test_disabled_pack_is_not_imported(monkeypatch, languages, forbidden):
 
 @pytest.mark.parametrize('fail_smoke', [False, True])
 def test_setup_installs_only_selected_pack_and_commits_after_smoke(tmp_path, monkeypatch, fail_smoke):
-    from everwrap import setup, redaction, language
+    from evernote_harness import setup, redaction, language
     path = tmp_path/'policy.json'
     path.write_text('{"access_mode":"denylist","mask_dates":false}')
     original = path.read_bytes()
@@ -87,8 +87,8 @@ def test_setup_installs_only_selected_pack_and_commits_after_smoke(tmp_path, mon
 
 def test_language_change_during_read_withholds_response(tmp_path):
     import asyncio
-    from everwrap.live import ConfiguredService
-    from everwrap.service import ProcessingBlocked
+    from evernote_harness.live import ConfiguredService
+    from evernote_harness.service import ProcessingBlocked
     from tests.test_live import Backend, ALLOWED
     path = tmp_path/'policy.json'
     config = {'access_mode':'denylist', 'content_mode':'unredacted', 'languages':['en']}
@@ -105,8 +105,8 @@ def test_language_change_during_read_withholds_response(tmp_path):
 
 def test_missing_pack_blocks_before_upstream_access(tmp_path, monkeypatch):
     import asyncio
-    from everwrap import redaction
-    from everwrap.live import ConfiguredService
+    from evernote_harness import redaction
+    from evernote_harness.live import ConfiguredService
     from tests.test_live import Backend, ALLOWED
     path = tmp_path/'policy.json'
     path.write_text(json.dumps({'access_mode':'denylist', 'content_mode':'redacted', 'languages':['en']}))

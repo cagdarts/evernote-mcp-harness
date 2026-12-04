@@ -134,7 +134,7 @@ class PresidioRedactor:
         self.analyzer = AnalyzerEngine(nlp_engine=engine, supported_languages=["en"])
         for entity, patterns in PATTERNS.items():
             self.analyzer.registry.add_recognizer(PatternRecognizer(
-                supported_entity=entity, name=f"EverWrap{entity}",
+                supported_entity=entity, name=f"Harness{entity}",
                 patterns=[Pattern(name=f"{entity}_{i}", regex=pattern, score=0.85)
                           for i, pattern in enumerate(patterns)],
             ))
@@ -213,11 +213,11 @@ def _worker(mask_dates, languages, idle_seconds):
 def redactor_for(mask_dates=True, languages=("en", "tr")):
     """In-process redactor by default; an idle-unloading worker when configured.
 
-    EVERWRAP_REDACTION_WORKER_IDLE=<seconds> (set in the remote image) keeps the
+    EVERNOTE_HARNESS_REDACTION_WORKER_IDLE=<seconds> (set in the remote image) keeps the
     models in a child process that exits after that many idle seconds.
     """
-    import os
-    idle = os.environ.get("EVERWRAP_REDACTION_WORKER_IDLE")
+    from .names import env
+    idle = env("REDACTION_WORKER_IDLE")
     if not idle:
         return get_redactor(mask_dates, languages)
     if not idle.isdigit() or int(idle) < 1:

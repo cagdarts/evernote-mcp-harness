@@ -53,7 +53,7 @@ Changes needed before claiming its definition of done:
 - Policy is reloaded on each call. A policy change while a request is in flight
   prevents returning its result. The configured modes cannot be tool arguments.
 - Actual note IDs, account links, and the block list are private local data in
-  the ignored `.everwrap-local.json`. Committed fixtures contain synthetic IDs;
+  the ignored `.evernote-harness-local.json`. Committed fixtures contain synthetic IDs;
   the committed example has an empty block list. Never publish the local policy.
 - OAuth setup and tool-schema discovery succeeded with read-only consent. This
   does not authorize arbitrary note access or prove that filtering is ready.
@@ -63,3 +63,18 @@ Changes needed before claiming its definition of done:
 
 Sources: https://microsoft.github.io/presidio/ and
 https://microsoft.github.io/presidio/installation/
+
+## Renamed to Evernote MCP Harness (2026-12-04)
+
+The project was positioned as a privacy filter, but most of its code shapes how an
+agent uses Evernote's official MCP: a curated read-only tool surface, routing text,
+bounded and paged reads, notebook resolution, fixed errors. The block list and
+masking are layers of that harness. The project is now Evernote MCP Harness
+(package `evernote_harness`, registration `evernote-harness`).
+
+Existing installs keep working: `EVERWRAP_*` settings, `.everwrap-local.json`, the
+`EverWrap:official-evernote-mcp` keychain entry, the `~/.cache/everwrap` Turkish
+model and `python -m everwrap.*` commands are still honored (see `names.py` and
+`src/everwrap/`). Identifiers bound to stored state stay as they were: the
+`everwrap-chunks-v1:` credential format marker, the remote connector's `everwrap`
+OAuth scope, and the server-side deploy paths, container and image names.

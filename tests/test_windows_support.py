@@ -7,10 +7,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from everwrap.credentials import secure_keyring
-from everwrap.init_policy import initialize
-from everwrap.policy import SingleNotePolicy
-from everwrap.setup import save_languages
+from evernote_harness.credentials import secure_keyring
+from evernote_harness.init_policy import initialize
+from evernote_harness.policy import SingleNotePolicy
+from evernote_harness.setup import save_languages
 
 
 @pytest.mark.parametrize('platform,module,attribute', [
@@ -38,7 +38,7 @@ def test_unsupported_platform_fails_closed(monkeypatch):
 def test_initialization_failure_leaves_no_partial_policy(tmp_path, monkeypatch):
     def denied(path):
         raise PermissionError('Synthetic permission failure')
-    monkeypatch.setattr('everwrap.init_policy.restrict_file', denied)
+    monkeypatch.setattr('evernote_harness.init_policy.restrict_file', denied)
     path = tmp_path / 'private.json'
     with pytest.raises(PermissionError):
         initialize(path)
@@ -95,7 +95,7 @@ def test_windows_policy_replacement_keeps_protected_acl(tmp_path):
 @pytest.mark.skipif(os.name != 'nt', reason='Windows Credential Manager integration')
 def test_windows_vault_roundtrip_and_delete():
     backend = secure_keyring()
-    service = 'EverWrap:test:' + str(uuid.uuid4())
+    service = 'EvernoteHarness:test:' + str(uuid.uuid4())
     try:
         backend.set_password(service, 'synthetic', 'fictional-value-only')
         assert backend.get_password(service, 'synthetic') == 'fictional-value-only'
@@ -108,7 +108,7 @@ def test_windows_vault_roundtrip_and_delete():
 @pytest.mark.skipif(os.name != 'nt', reason='Windows large OAuth record integration')
 def test_windows_vault_large_record_refresh_and_restart():
     backend = secure_keyring()
-    service = 'EverWrap:test:' + str(uuid.uuid4())
+    service = 'EvernoteHarness:test:' + str(uuid.uuid4())
     first = 'fictional-OAuth-record-🙂' * 400
     second = 'fictional-refreshed-record-ş' * 500
     try:

@@ -4,12 +4,12 @@ from contextlib import asynccontextmanager
 
 import pytest
 from mcp import Client
-from everwrap.live import NoteService, ConfiguredService
-from everwrap.policy import AccessDenied
-from everwrap.redaction import get_redactor
-from everwrap.service import ProcessingBlocked
-from everwrap.server import build_server
-from everwrap.upstream import OfficialBackend
+from evernote_harness.live import NoteService, ConfiguredService
+from evernote_harness.policy import AccessDenied
+from evernote_harness.redaction import get_redactor
+from evernote_harness.service import ProcessingBlocked
+from evernote_harness.server import build_server
+from evernote_harness.upstream import OfficialBackend
 from tests.test_live import ALLOWED, OTHER, BLOCKED, CANARY, policy, response
 
 

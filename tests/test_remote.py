@@ -12,12 +12,12 @@ import httpx2
 import pytest
 from cryptography.fernet import Fernet
 
-from everwrap.remote import build_app, public_url, service_token_digests
-from everwrap.remote_auth import (ACCESS_TTL, MAX_FAILURES, SingleUserAuthProvider,
+from evernote_harness.remote import build_app, public_url, service_token_digests
+from evernote_harness.remote_auth import (ACCESS_TTL, MAX_FAILURES, SingleUserAuthProvider,
                                   hash_passphrase, parse_passphrase_hash, verify_passphrase)
-from everwrap.secret_store import EncryptedFile
+from evernote_harness.secret_store import EncryptedFile
 
-BASE = "https://everwrap.example.test"
+BASE = "https://evernote-harness.example.test"
 REDIRECT = "https://claude.ai/api/mcp/auth_callback"
 PASSPHRASE = "correct horse battery staple 42"
 HASH = hash_passphrase(PASSPHRASE)
@@ -304,7 +304,7 @@ def test_clients_and_refresh_tokens_survive_restart_encrypted(tmp_path):
 
 
 def test_hash_passphrase_command_writes_private_file(tmp_path, monkeypatch, capsys):
-    from everwrap import remote
+    from evernote_harness import remote
     answers = iter([PASSPHRASE, PASSPHRASE])
     monkeypatch.setattr(remote.getpass, "getpass", lambda prompt="": next(answers))
     target = tmp_path / "passphrase.hash"
@@ -317,7 +317,7 @@ def test_hash_passphrase_command_writes_private_file(tmp_path, monkeypatch, caps
 
 
 def test_registration_spam_cannot_evict_a_signed_in_client(tmp_path, monkeypatch):
-    import everwrap.remote_auth as auth
+    import evernote_harness.remote_auth as auth
     monkeypatch.setattr(auth, "MAX_CLIENTS", 3)
 
     async def scenario(client):
@@ -346,7 +346,7 @@ def test_concurrent_logins_verify_one_at_a_time_and_respect_lockout(tmp_path):
             running -= 1
 
     async def scenario():
-        from everwrap import remote_auth
+        from evernote_harness import remote_auth
         remote_auth.verify_passphrase, saved = tracking, remote_auth.verify_passphrase
         try:
             ids = [(await provider.authorize(fake_client(f"c{i}"), fake_params())).split("request=")[1]
@@ -398,7 +398,7 @@ def test_failed_save_keeps_the_existing_refresh_token(tmp_path):
 
 
 def test_lockout_is_per_source_with_a_global_ceiling(tmp_path):
-    from everwrap.remote_auth import MAX_GLOBAL_FAILURES
+    from evernote_harness.remote_auth import MAX_GLOBAL_FAILURES
     provider = make_provider(tmp_path)
 
     async def attempt(source, passphrase, n):
@@ -423,7 +423,7 @@ def test_lockout_is_per_source_with_a_global_ceiling(tmp_path):
 
 
 def test_pending_requests_are_capped_per_client(tmp_path):
-    from everwrap.remote_auth import MAX_PENDING_PER_CLIENT
+    from evernote_harness.remote_auth import MAX_PENDING_PER_CLIENT
     provider = make_provider(tmp_path)
 
     async def scenario():

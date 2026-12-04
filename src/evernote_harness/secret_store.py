@@ -62,7 +62,7 @@ class EncryptedFile:
         token = self._fernet.encrypt(json.dumps(data, separators=(",", ":")).encode())
         if len(token) > MAX_FILE:
             raise SecretStoreError("Encrypted store exceeds supported size.")
-        fd, name = tempfile.mkstemp(prefix=".everwrap-store-", dir=self.path.parent)
+        fd, name = tempfile.mkstemp(prefix=".evernote-harness-store-", dir=self.path.parent)
         try:
             with os.fdopen(fd, "wb") as stream:
                 restrict_file(Path(name))

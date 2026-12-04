@@ -8,11 +8,11 @@ import pytest
 from mcp import Client
 
 from experiments.redaction import CASES
-from everwrap.live import ConfiguredService, NoteService
-from everwrap.policy import SingleNotePolicy
-from everwrap.redaction import PresidioRedactor, get_redactor, markup_to_text
-from everwrap.server import build_server
-from everwrap.service import ProcessingBlocked
+from evernote_harness.live import ConfiguredService, NoteService
+from evernote_harness.policy import SingleNotePolicy
+from evernote_harness.redaction import PresidioRedactor, get_redactor, markup_to_text
+from evernote_harness.server import build_server
+from evernote_harness.service import ProcessingBlocked
 
 
 ALLOWED = "11111111-1111-4111-8111-111111111111"

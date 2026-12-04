@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from everwrap.connect import (
+from evernote_harness.connect import (
     CALLBACK_URL, SERVER_URL, LoopbackCallback, ReadOnlyOAuthProvider,
     OAuthClientProvider, OAuthClientMetadata, OAuthToken, inspect_read_schema,
     parse_callback, require_read_only,
@@ -35,7 +35,7 @@ def test_callback_preserves_code_state_and_issuer_for_sdk_validation():
 ])
 def test_authorization_host_and_state_restrictions(url, monkeypatch):
     calls = []
-    monkeypatch.setattr("everwrap.connect.webbrowser.open", lambda url: calls.append(url))
+    monkeypatch.setattr("evernote_harness.connect.webbrowser.open", lambda url: calls.append(url))
 
     async def run():
         callback = LoopbackCallback()
@@ -66,7 +66,7 @@ def test_setup_discovers_schema_without_reading_any_note():
 
 
 def test_sign_in_link_survives_browser_launch_failure(monkeypatch, capsys):
-    monkeypatch.setattr("everwrap.connect.webbrowser.open", lambda url: False)
+    monkeypatch.setattr("evernote_harness.connect.webbrowser.open", lambda url: False)
     url = "https://accounts.evernote.com/auth/authorize?state=fake&scope=read"
 
     async def run():
@@ -81,7 +81,7 @@ def test_sign_in_link_survives_browser_launch_failure(monkeypatch, capsys):
 @pytest.mark.parametrize("scope", ["", "write", "read+write", "read&scope=delete"])
 def test_sign_in_rejects_broader_or_missing_scopes(scope, monkeypatch):
     calls = []
-    monkeypatch.setattr("everwrap.connect.webbrowser.open", lambda url: calls.append(url))
+    monkeypatch.setattr("evernote_harness.connect.webbrowser.open", lambda url: calls.append(url))
 
     async def run():
         callback = LoopbackCallback()

@@ -1,9 +1,9 @@
 """Local selection of large notes; only sanitized pages leave this module."""
 
 from datetime import date
-import os
 import re
 
+from .names import env
 from .policy import AccessDenied
 from .redaction import MAX_TEXT, PlainText, normalize_text
 from .service import ProcessingBlocked
@@ -23,7 +23,7 @@ MONTH_MAP = {name: i for i, names in enumerate(MONTH_NAMES, 1) for name in names
 
 def source_limit():
     try:
-        value = int(os.environ.get('EVERWRAP_MAX_SOURCE_CHARS', DEFAULT_SOURCE_LIMIT))
+        value = int(env('MAX_SOURCE_CHARS', DEFAULT_SOURCE_LIMIT))
         if not 100_000 <= value <= 20_000_000:
             raise ValueError
         return value
