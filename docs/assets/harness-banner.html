@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<!-- Source for harness-banner.png. Render at 1600x900:
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars \
+       --window-size=1600,900 --force-device-scale-factor=1 \
+       --screenshot=docs/assets/harness-banner.png docs/assets/harness-banner.html -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Evernote MCP Harness banner</title>
+<style>
+  :root {
+    --ink: #0f1b3d; --sub: #33467a; --muted: #5b6785; --line: #dbe3f3;
+    --blue: #2563eb; --blue-bg: #eaf1ff; --green: #15803d; --green-bg: #eafaf0;
+    --red: #dc2626; --red-bg: #fdecef; --harness: #1e3a8a; --harness-bg: #f2f5ff;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1600px; height: 900px; background: #fff; overflow: hidden; }
+  body {
+    font-family: -apple-system, "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink); padding: 40px 56px 0;
+  }
+  header { display: flex; justify-content: space-between; align-items: center; }
+  .mark { display: flex; align-items: center; gap: 14px; font-size: 34px; font-weight: 800; letter-spacing: -0.5px; }
+  .pill { background: var(--blue-bg); color: var(--blue); font-weight: 700; font-size: 24px; padding: 10px 22px; border-radius: 999px; }
+  h1 { font-size: 76px; font-weight: 850; letter-spacing: -2.5px; text-align: center; margin-top: 18px; line-height: 1; }
+  .lede { font-size: 30px; color: var(--sub); text-align: center; margin-top: 16px; font-weight: 600; letter-spacing: -0.3px; }
+
+  .flow { display: grid; grid-template-columns: 300px 1fr 300px; gap: 0; align-items: center; margin-top: 46px; }
+  .end { border-radius: 22px; padding: 26px 24px; text-align: center; height: 372px;
+         display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; }
+  .ai { background: var(--blue-bg); border: 2px solid #c9dafc; }
+  .ev { background: #f6f7fb; border: 2px solid var(--line); }
+  .end h3 { font-size: 27px; font-weight: 800; line-height: 1.15; }
+  .end p { font-size: 19px; color: var(--muted); line-height: 1.35; }
+  .blocked { margin-top: 6px; background: var(--red-bg); border-radius: 14px; padding: 10px 14px; color: var(--red);
+             font-size: 18px; font-weight: 700; line-height: 1.35; }
+  .blocked s { text-decoration-thickness: 2px; }
+
+  .mid { display: grid; grid-template-columns: 96px 1fr 96px; align-items: center; }
+  .arrow { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 15px; font-weight: 700;
+           color: var(--muted); text-align: center; line-height: 1.2; }
+  .harness { background: var(--harness-bg); border: 3px solid var(--harness); border-radius: 26px; padding: 22px 30px 24px;
+             box-shadow: 0 10px 30px rgba(30, 58, 138, 0.12); }
+  .harness h2 { font-size: 28px; font-weight: 850; color: var(--harness); display: flex; justify-content: space-between; align-items: baseline; }
+  .harness h2 span { font-size: 17px; font-weight: 700; color: var(--muted); }
+  .layers { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin-top: 18px; }
+  .layer { background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 17px 16px; display: flex; gap: 14px; align-items: center; }
+  .layer b { display: block; font-size: 19px; font-weight: 800; }
+  .layer small { display: block; font-size: 15px; color: var(--muted); margin-top: 2px; line-height: 1.25; }
+  .ic { flex: none; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; }
+  .ic svg { width: 22px; height: 22px; }
+
+  .examples { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 38px; }
+  .ex { border: 2px solid var(--line); border-radius: 16px; padding: 18px 22px; display: flex; align-items: center; gap: 16px; font-size: 20px; }
+  .ex .tag { font-weight: 800; font-size: 16px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); width: 112px; flex: none; }
+  .ex code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 19px; background: #f4f6fb; border-radius: 8px; padding: 6px 10px; white-space: nowrap; }
+  .ex .to { color: var(--green); font-weight: 900; font-size: 24px; }
+  .ex .after { background: var(--green-bg); color: #14532d; }
+
+  footer { position: absolute; left: 56px; right: 56px; bottom: 26px; border-top: 2px solid var(--line); padding-top: 18px;
+           display: flex; justify-content: space-between; align-items: center; font-size: 18px; color: var(--sub); }
+  footer div { display: flex; align-items: center; gap: 12px; line-height: 1.3; }
+  footer svg { width: 30px; height: 30px; flex: none; }
+  footer .sep { width: 2px; height: 40px; background: var(--line); }
+  footer .gh { color: var(--blue); font-weight: 700; }
+</style>
+</head>
+<body>
+<header>
+  <div class="mark">
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+      <rect x="2" y="2" width="40" height="40" rx="11" fill="#1e3a8a"/>
+      <path d="M13 12v20M31 12v20M13 22h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    Evernote MCP Harness
+  </div>
+  <div class="pill">Preview release</div>
+</header>
+
+<h1>A harness for Evernote’s MCP.</h1>
+<p class="lede">The right tools, bounded reads and your rules, enforced before anything reaches your AI.</p>
+
+<section class="flow">
+  <div class="end ai">
+    <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="6" y="10" width="52" height="36" rx="12" fill="#fff" stroke="#2563eb" stroke-width="4"/>
+      <path d="M20 46l-4 10 14-10" fill="#fff" stroke="#2563eb" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="22" cy="28" r="4" fill="#2563eb"/><circle cx="32" cy="28" r="4" fill="#2563eb"/><circle cx="42" cy="28" r="4" fill="#2563eb"/>
+    </svg>
+    <h3>Your AI assistant</h3>
+    <p>Claude · Codex · ChatGPT<br>local or self-hosted</p>
+  </div>
+
+  <div class="mid">
+    <div class="arrow">
+      <svg width="76" height="28" viewBox="0 0 76 28" aria-hidden="true"><path d="M74 14H6M18 3L5 14l13 11" fill="none" stroke="#15803d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      bounded,<br>masked results
+    </div>
+    <div class="harness">
+      <h2>The harness <span>runs on your machine or server</span></h2>
+      <div class="layers">
+        <div class="layer"><div class="ic" style="background:#eaf1ff"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+          <div><b>4 read-only tools</b><small>No write, raw or attachment tools</small></div></div>
+        <div class="layer"><div class="ic" style="background:#f3edff"><svg viewBox="0 0 24 24"><path d="M5 19V9a4 4 0 0 1 4-4h10M15 1l4 4-4 4" fill="none" stroke="#7c3aed" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><b>Routing</b><small>The right tool for each request</small></div></div>
+        <div class="layer"><div class="ic" style="background:#fff4e5"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3" fill="none" stroke="#c2410c" stroke-width="2.6"/><path d="M8 9h8M8 14h5" stroke="#c2410c" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+          <div><b>Bounded reads</b><small>Long notes paged, fields capped</small></div></div>
+        <div class="layer"><div class="ic" style="background:#fdecef"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#dc2626" stroke-width="2.6"/><path d="M6 18L18 6" stroke="#dc2626" stroke-width="2.6"/></svg></div>
+          <div><b>Your block list</b><small>Blocked notes never leave</small></div></div>
+        <div class="layer"><div class="ic" style="background:#eafaf0"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="4" rx="2" fill="#15803d"/><rect x="3" y="14" width="12" height="4" rx="2" fill="#15803d"/></svg></div>
+          <div><b>Local masking</b><small>Names, contacts, secrets</small></div></div>
+        <div class="layer"><div class="ic" style="background:#eef1f6"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="none" stroke="#334155" stroke-width="2.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#334155" stroke-width="2.6"/></svg></div>
+          <div><b>Fails closed</b><small>Any error blocks the answer</small></div></div>
+      </div>
+    </div>
+    <div class="arrow">
+      <svg width="76" height="28" viewBox="0 0 76 28" aria-hidden="true"><path d="M2 14h68M58 3l13 11-13 11" fill="none" stroke="#64748b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      read-only<br>sign-in
+    </div>
+  </div>
+
+  <div class="end ev">
+    <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M14 6h26l12 12v40H14z" fill="#fff" stroke="#334155" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M40 6v12h12M22 30h20M22 40h20M22 50h12" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <h3>Evernote’s<br>official MCP</h3>
+    <div class="blocked">Not exposed:<br><s>write tools</s> · <s>raw tools</s><br><s>attachments</s></div>
+  </div>
+</section>
+
+<section class="examples">
+  <div class="ex"><span class="tag">Long note</span><code>Whole journal</code><span class="to">→</span><code class="after">Newest dated entry, one page</code></div>
+  <div class="ex"><span class="tag">Masking</span><code>Talk to Alex Smith</code><span class="to">→</span><code class="after">Talk to [PERSON]</code></div>
+</section>
+
+<footer>
+  <div><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="none" stroke="#33467a" stroke-width="2.5"/><path d="M3 16h26M16 3c-6 7-6 19 0 26M16 3c6 7 6 19 0 26" fill="none" stroke="#33467a" stroke-width="2.5"/></svg>English · Turkish · Spanish<br>French · German</div>
+  <span class="sep"></span>
+  <div><svg viewBox="0 0 32 32"><rect x="5" y="7" width="22" height="15" rx="2" fill="none" stroke="#33467a" stroke-width="2.5"/><path d="M2 26h28" stroke="#33467a" stroke-width="2.5" stroke-linecap="round"/></svg>macOS · Windows (experimental)<br>read-only · MIT code</div>
+  <span class="sep"></span>
+  <div><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="none" stroke="#33467a" stroke-width="2.5"/><path d="M16 14v9" stroke="#33467a" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="9.5" r="1.8" fill="#33467a"/></svg>Masking is best-effort.<br>Sensitive details can be missed.</div>
+  <span class="sep"></span>
+  <div class="gh"><svg viewBox="0 0 16 16"><path fill="#0f1b3d" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>github.com/cagdarts/evernote-mcp-harness</div>
+</footer>
+</body>
+</html>

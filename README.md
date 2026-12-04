@@ -9,7 +9,7 @@ original notes stay unchanged.
 
 **Preview release · macOS + experimental Windows · read-only · Languages (English, Turkish, Spanish, French, German) · MIT code**
 
-![Evernote MCP Harness: blocked notes stay out of AI responses, while allowed notes have detected sensitive details masked.](docs/assets/everwrap-social-alternative-a.png)
+![Evernote MCP Harness sits between your AI assistant and Evernote’s official MCP: four read-only tools, routing, bounded reads, your block list, local masking, and fail-closed errors.](docs/assets/harness-banner.png)
 
 MCP is the protocol that lets an AI assistant use external tools and data.
 
