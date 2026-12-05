@@ -7,7 +7,7 @@ EVERWRAP_ prefix. When both are set, the new name wins.
 import os
 from pathlib import Path
 
-DISPLAY_NAME = "Evernote MCP Harness"
+DISPLAY_NAME = "Local Harness for Evernote MCP"
 ENV_PREFIX = "EVERNOTE_HARNESS_"
 LEGACY_ENV_PREFIX = "EVERWRAP_"
 POLICY_FILE = ".evernote-harness-local.json"

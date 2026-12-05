@@ -1,1 +1,1 @@
-"""Evernote MCP Harness: a read-only, policy-enforcing harness for Evernote's official MCP."""
+"""Local Harness for Evernote MCP: a read-only, policy-enforcing harness for Evernote's official MCP."""

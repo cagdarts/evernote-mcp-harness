@@ -1,6 +1,6 @@
 # Choose your note languages
 
-Evernote MCP Harness provides optional English, Turkish, Spanish, French and German packs.
+Local Harness for Evernote MCP provides optional English, Turkish, Spanish, French and German packs.
 Choose the languages in your notes, including mixed notes, during
 [installation](INSTALL.md#choose-language-packs). Only selected models are installed
 and loaded; changing a selection does not delete previously downloaded files.
@@ -25,7 +25,7 @@ model packages from official releases; inference runs locally. Runtime does not
 download missing models. Medium models limit installation size; they are still
 statistical detectors, not complete privacy filters.
 
-Evernote MCP Harness's MIT license covers its own code. Models are separate third-party
+Local Harness for Evernote MCP's MIT license covers its own code. Models are separate third-party
 artifacts with their own licenses; the installer displays each selected model's
 license. Read upstream terms when distributing model bundles or derivatives.
 

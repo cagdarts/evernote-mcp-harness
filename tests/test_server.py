@@ -33,7 +33,7 @@ def test_protocol_exposes_only_safe_tools_and_denies_all_content():
             for tool in listing.tools:
                 assert tool.input_schema["additionalProperties"] is False
                 assert "Evernote" in tool.description
-                assert "Evernote MCP Harness" in tool.description
+                assert "Local Harness for Evernote MCP" in tool.description
             for name, arguments, message in [
                 ("read_safe_note", {"note_id": NOTE_ID}, "Content blocked"),
                 ("read_safe_note", {"note_id": OTHER_ID}, "Request denied"),
@@ -57,8 +57,8 @@ def test_protocol_exposes_only_safe_tools_and_denies_all_content():
         assert capabilities.resources is None
         assert capabilities.prompts is None
         initialization = server.create_initialization_options()
-        assert initialization.server_name == "Evernote MCP Harness"
-        assert "prefer these Evernote MCP Harness tools over Computer Use" in initialization.instructions
+        assert initialization.server_name == "Local Harness for Evernote MCP"
+        assert "prefer these Local Harness for Evernote MCP tools over Computer Use" in initialization.instructions
         assert "explicitly asks to open or operate the Evernote interface" in initialization.instructions
         assert "Evernote notes" in initialization.instructions
     asyncio.run(check())

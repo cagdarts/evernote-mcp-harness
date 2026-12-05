@@ -378,58 +378,6 @@ wheels = [
 ]
 
 [[package]]
-name = "evernote-mcp-harness"
-version = "0.1.0"
-source = { virtual = "." }
-dependencies = [
-    { name = "lingua-language-detector" },
-    { name = "presidio-analyzer" },
-    { name = "presidio-anonymizer" },
-]
-
-[package.optional-dependencies]
-de = [
-    { name = "de-core-news-md" },
-]
-en = [
-    { name = "en-core-web-md" },
-]
-es = [
-    { name = "es-core-news-md" },
-]
-fr = [
-    { name = "fr-core-news-md" },
-]
-tr = [
-    { name = "safetensors" },
-    { name = "torch" },
-    { name = "transformers" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "pytest" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "de-core-news-md", marker = "extra == 'de'", url = "https://github.com/explosion/spacy-models/releases/download/de_core_news_md-3.8.0/de_core_news_md-3.8.0-py3-none-any.whl" },
-    { name = "en-core-web-md", marker = "extra == 'en'", url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_md-3.8.0/en_core_web_md-3.8.0-py3-none-any.whl" },
-    { name = "es-core-news-md", marker = "extra == 'es'", url = "https://github.com/explosion/spacy-models/releases/download/es_core_news_md-3.8.0/es_core_news_md-3.8.0-py3-none-any.whl" },
-    { name = "fr-core-news-md", marker = "extra == 'fr'", url = "https://github.com/explosion/spacy-models/releases/download/fr_core_news_md-3.8.0/fr_core_news_md-3.8.0-py3-none-any.whl" },
-    { name = "lingua-language-detector", specifier = "==2.2.0" },
-    { name = "presidio-analyzer" },
-    { name = "presidio-anonymizer" },
-    { name = "safetensors", marker = "extra == 'tr'", specifier = "==0.8.0" },
-    { name = "torch", marker = "extra == 'tr'", specifier = "==2.14.0" },
-    { name = "transformers", marker = "extra == 'tr'", specifier = "==5.17.0" },
-]
-provides-extras = ["en", "es", "fr", "de", "tr"]
-
-[package.metadata.requires-dev]
-dev = [{ name = "pytest" }]
-
-[[package]]
 name = "filelock"
 version = "3.32.7"
 source = { registry = "https://pypi.org/simple" }
@@ -580,6 +528,58 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/35/a6/e087ba2c47eb86899020915fb6bf47b0f956eda9c61cabc742bc832c1b3c/lingua_language_detector-2.2.0-cp313-cp313-win_amd64.whl", hash = "sha256:250517a581cfa098a451299aa913e9756aee9f738b0b248259fc634eeffeb2cf", size = 170065737, upload-time = "2026-03-09T14:26:53.2Z" },
     { url = "https://files.pythonhosted.org/packages/81/e7/4ed636d7d7e4605ce170ce70a566b45f70eed79ec9cdb5c9bc821892c1cd/lingua_language_detector-2.2.0-cp313-cp313-win_arm64.whl", hash = "sha256:9fc04412287d254982612dafe2dae2073e1feeedffbee8d4ddff4b961218cb69", size = 169977074, upload-time = "2026-03-09T14:27:04.064Z" },
 ]
+
+[[package]]
+name = "local-harness-for-evernote-mcp"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "lingua-language-detector" },
+    { name = "presidio-analyzer" },
+    { name = "presidio-anonymizer" },
+]
+
+[package.optional-dependencies]
+de = [
+    { name = "de-core-news-md" },
+]
+en = [
+    { name = "en-core-web-md" },
+]
+es = [
+    { name = "es-core-news-md" },
+]
+fr = [
+    { name = "fr-core-news-md" },
+]
+tr = [
+    { name = "safetensors" },
+    { name = "torch" },
+    { name = "transformers" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "pytest" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "de-core-news-md", marker = "extra == 'de'", url = "https://github.com/explosion/spacy-models/releases/download/de_core_news_md-3.8.0/de_core_news_md-3.8.0-py3-none-any.whl" },
+    { name = "en-core-web-md", marker = "extra == 'en'", url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_md-3.8.0/en_core_web_md-3.8.0-py3-none-any.whl" },
+    { name = "es-core-news-md", marker = "extra == 'es'", url = "https://github.com/explosion/spacy-models/releases/download/es_core_news_md-3.8.0/es_core_news_md-3.8.0-py3-none-any.whl" },
+    { name = "fr-core-news-md", marker = "extra == 'fr'", url = "https://github.com/explosion/spacy-models/releases/download/fr_core_news_md-3.8.0/fr_core_news_md-3.8.0-py3-none-any.whl" },
+    { name = "lingua-language-detector", specifier = "==2.2.0" },
+    { name = "presidio-analyzer" },
+    { name = "presidio-anonymizer" },
+    { name = "safetensors", marker = "extra == 'tr'", specifier = "==0.8.0" },
+    { name = "torch", marker = "extra == 'tr'", specifier = "==2.14.0" },
+    { name = "transformers", marker = "extra == 'tr'", specifier = "==5.17.0" },
+]
+provides-extras = ["en", "es", "fr", "de", "tr"]
+
+[package.metadata.requires-dev]
+dev = [{ name = "pytest" }]
 
 [[package]]
 name = "markdown-it-py"

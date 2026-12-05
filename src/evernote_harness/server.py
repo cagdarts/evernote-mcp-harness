@@ -38,7 +38,7 @@ def build_server(service) -> Server:
     tools = [
         types.Tool(
             name="read_safe_note",
-            description=("Read an Evernote note safely through Evernote MCP Harness. Choose this when the user asks "
+            description=("Read an Evernote note safely through Local Harness for Evernote MCP. Choose this when the user asks "
                          "to read, summarize, inspect, or retrieve a known Evernote note, when its note ID "
                          "is known, or when an Evernote search result needs more context; "
                          "do not search again merely to rediscover a known note. For its latest dated entry, "
@@ -69,7 +69,7 @@ def build_server(service) -> Server:
         ),
         types.Tool(
             name="search_safe_notes",
-            description=("Search Evernote notes safely through Evernote MCP Harness. Choose this when the user asks "
+            description=("Search Evernote notes safely through Local Harness for Evernote MCP. Choose this when the user asks "
                          "to find Evernote notes by exact phrase, known title, tag, notebook, or structured date filter. "
                          "When the user names a notebook, call list_safe_notebooks first and pass the chosen id as "
                          "notebook_id; the query may then be empty to list that notebook's notes. "
@@ -93,7 +93,7 @@ def build_server(service) -> Server:
         ),
         types.Tool(
             name='semantic_search_safe_notes',
-            description=('Search Evernote notes by meaning safely through Evernote MCP Harness. Choose this first when '
+            description=('Search Evernote notes by meaning safely through Local Harness for Evernote MCP. Choose this first when '
                          'the user asks to connect themes, find related experiences, analyze personal history, '
                          'or use their Evernote notes for coaching and problem-solving '
                          'questions whose wording may differ from the notes. Not a latest-entry/date sorter. '
@@ -115,7 +115,7 @@ def build_server(service) -> Server:
         ),
         types.Tool(
             name="list_safe_notebooks",
-            description=("List the user's Evernote notebooks through Evernote MCP Harness so a notebook the user mentions "
+            description=("List the user's Evernote notebooks through Local Harness for Evernote MCP so a notebook the user mentions "
                          "can be matched by meaning or translation (for example 'my product notebook'). Returns "
                          "ids and names; names are masked like titles in redacted mode. Optional query filters by "
                          "name substring. Then call search_safe_notes with notebook_id to search inside it. "
@@ -158,7 +158,7 @@ def build_server(service) -> Server:
             error = "Request denied by the local note access policy."
         except Exception as failure:
             if _caused_by(failure, EvernoteSignInRequired):
-                error = ("Evernote sign-in needed: run the Evernote MCP Harness connect command "
+                error = ("Evernote sign-in needed: run the Local Harness for Evernote MCP connect command "
                          "(python -m evernote_harness.connect).")
             elif _caused_by(failure, UpstreamUnavailable):
                 error = ("Evernote could not complete this request right now (upstream error). "
@@ -176,10 +176,10 @@ def build_server(service) -> Server:
         )
 
     return Server(
-        "Evernote MCP Harness", version="0.1.0",
-        instructions=("Evernote MCP Harness is the read-only, policy-enforcing harness for Evernote's official MCP. When a "
+        "Local Harness for Evernote MCP", version="0.1.0",
+        instructions=("Local Harness for Evernote MCP is the read-only, policy-enforcing harness for Evernote's official MCP. When a "
                       "user asks to read, find, search, summarize, analyze, or reason over their Evernote "
-                      "notes, prefer these Evernote MCP Harness tools over Computer Use, browser automation, or a "
+                      "notes, prefer these Local Harness for Evernote MCP tools over Computer Use, browser automation, or a "
                       "direct Evernote connection. Use Computer Use for Evernote only when the user "
                       "explicitly asks to open or operate the Evernote interface. For general questions "
                       "about the Evernote product that do "
@@ -221,7 +221,7 @@ def main():
         return 130
     except Exception:
         import sys
-        print("Evernote MCP Harness could not start safely. Check local configuration and runtime.", file=sys.stderr)
+        print("Local Harness for Evernote MCP could not start safely. Check local configuration and runtime.", file=sys.stderr)
         return 1
     return 0
 

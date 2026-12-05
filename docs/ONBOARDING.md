@@ -101,7 +101,7 @@ of a live client test. The assistant must base its answer on actual tool results
 
 **Read your configured test note**
 
-> You: Read my configured Garden demo note through Evernote MCP Harness. What should I bring?
+> You: Read my configured Garden demo note through Local Harness for Evernote MCP. What should I bring?
 >
 > Assistant: Seeds and a notebook. The note also mentions a person and contact
 > details that were masked.
@@ -114,7 +114,7 @@ of a live client test. The assistant must base its answer on actual tool results
 
 **Try a blocked note** — use a synthetic blocked UUID in the initial test:
 
-> You: Read this blocked test note through Evernote MCP Harness.
+> You: Read this blocked test note through Local Harness for Evernote MCP.
 >
 > Assistant: The harness denied access. No note content was returned.
 
@@ -154,7 +154,7 @@ to a synthetic note. Languages outside these five require additional validated p
 
 The architecture can be extended. Lingua can identify many languages, but
 identification alone does not recognize sensitive names, addresses or identifiers.
-Evernote MCP Harness currently configures its language routing and masking for English, Turkish, Spanish, French,
+Local Harness for Evernote MCP currently configures its language routing and masking for English, Turkish, Spanish, French,
 and German. Installing Lingua does not automatically enable all its languages here.
 
 A developer or coding agent can add a language by implementing its routing,

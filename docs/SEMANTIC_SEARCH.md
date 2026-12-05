@@ -1,10 +1,10 @@
-# Meaning-based search through Evernote MCP Harness
+# Meaning-based search through Local Harness for Evernote MCP
 
 `semantic_search_safe_notes` uses Evernote's own semantic search to retrieve
 related passages without downloading complete notes. It returns a bounded set
 of masked snippets and routing IDs, not an answer, a graph, or a complete history.
 
-Example: ask Evernote MCP Harness to find past notes about feeling stuck in a role that does
+Example: ask Local Harness for Evernote MCP to find past notes about feeling stuck in a role that does
 not fit your strengths. Different wording and languages can produce different
 results. Relevant saved articles are not necessarily your own experiences.
 
@@ -60,7 +60,7 @@ same sanitizer. The harness does not request attachments separately.
   not a measured cross-language relevance benchmark. English/Turkish routing and
   Turkish NER improved readability in a later live repeat, but false positives
   and missed sensitive spans remain possible. See [masking details](REDACTION.md).
-- The block list controls export through Evernote MCP Harness. Evernote may already index
+- The block list controls export through Local Harness for Evernote MCP. Evernote may already index
   blocked notes on its own servers; local filtering cannot undo that indexing.
 - Detection remains best-effort. No raw fallback, graph, or persistent note index
   is introduced by this feature.

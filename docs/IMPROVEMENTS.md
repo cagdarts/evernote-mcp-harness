@@ -286,4 +286,4 @@ Before implementing writes, verify the official upstream tool and OAuth scopes.
 Require a concrete change preview and user approval, enforce exclusions before
 both reads and writes, detect concurrent edits, and provide a recovery strategy.
 Never write masked placeholders back into the source note by accident. Do not
-represent upstream edit capability as already supported by Evernote MCP Harness.
+represent upstream edit capability as already supported by Local Harness for Evernote MCP.

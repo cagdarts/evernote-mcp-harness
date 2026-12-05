@@ -1,15 +1,15 @@
-# Evernote MCP Harness
+# Local Harness for Evernote MCP
 
-**A harness for Evernote’s official MCP: the right tools, bounded reads and your rules, enforced before anything reaches the assistant.**
+**An unofficial, local harness for Evernote’s official MCP: the right tools, bounded reads and your rules, enforced before anything reaches the assistant.**
 
 Connected directly, [Evernote’s official MCP server](https://dev.evernote.com/mcp)
-hands an assistant its full tool set: whole notes, every note, write tools. Evernote MCP Harness
+hands an assistant its full tool set: whole notes, every note, write tools. Local Harness for Evernote MCP
 runs locally in front of it and decides what the assistant can do and see. Your
 original notes stay unchanged.
 
 **Preview release · macOS + experimental Windows · read-only · Languages (English, Turkish, Spanish, French, German) · MIT code**
 
-![Evernote MCP Harness sits between your AI assistant and Evernote’s official MCP: four read-only tools, routing, bounded reads, your block list, local masking, and fail-closed errors.](docs/assets/harness-banner.png)
+![Local Harness for Evernote MCP sits between your AI assistant and Evernote’s official MCP: four read-only tools, routing, bounded reads, your block list, local masking, and fail-closed errors.](docs/assets/harness-banner.png)
 
 MCP is the protocol that lets an AI assistant use external tools and data.
 
@@ -67,7 +67,7 @@ connect your client.
 
 Or give a coding agent with local terminal access this setup request:
 
-> Help me install https://github.com/cagdarts/evernote-mcp-harness. Follow docs/AGENT_SETUP.md.
+> Help me install https://github.com/cagdarts/local-harness-for-evernote-mcp. Follow docs/AGENT_SETUP.md.
 > Ask about my client, note languages and notes to block. Preserve existing settings,
 > start with a fictional test note and masking enabled, and guide me through
 > read-only Evernote sign-in. Verify the connection before claiming it works.
@@ -113,7 +113,7 @@ exposing your data to a server and for not sending it onward without your
 agreement. It is also supposed to treat tool descriptions as untrusted unless
 they come from a server it trusts.
 
-Evernote MCP Harness volunteers to be that trusted local server for your Evernote data. It
+Local Harness for Evernote MCP volunteers to be that trusted local server for your Evernote data. It
 is the component that decides what leaves your machine, so those duties are
 enforced in one place you can read, test and audit. That is the reason the block
 list and masking run in a local process you control, and why the harness keeps the
@@ -156,7 +156,7 @@ onboarding test and live verification of ChatGPT and Windows clients remain outs
 
 ### Upgrading from EverWrapMCP
 
-The project was renamed from EverWrapMCP. The Python package is now
+The project was renamed from EverWrapMCP (and was briefly called Evernote MCP Harness). The Python package is now
 `evernote_harness` and new client setups register the server as `evernote-harness`.
 Existing installations keep working without changes: `python -m everwrap.server`
 (and the other `everwrap.*` commands) still run, `.everwrap-local.json` is used until

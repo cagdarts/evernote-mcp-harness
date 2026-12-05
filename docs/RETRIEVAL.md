@@ -1,6 +1,6 @@
 # Choosing the right retrieval tool
 
-Evernote MCP Harness exposes four tools. Their descriptions and MCP server instructions
+Local Harness for Evernote MCP exposes four tools. Their descriptions and MCP server instructions
 explain which to choose; the client model makes the decision. There is no hidden
 server-side classifier, automatic fan-out, or promise that every client obeys
 these instructions. Access control and masking are enforced in server code.

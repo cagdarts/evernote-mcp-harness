@@ -2,7 +2,7 @@
 
 Start with the [project overview](../README.md).
 
-## Using Evernote MCP Harness
+## Using Local Harness for Evernote MCP
 
 - [Install and connect](INSTALL.md)
 - [Onboarding, dummy examples and block-list setup](ONBOARDING.md)

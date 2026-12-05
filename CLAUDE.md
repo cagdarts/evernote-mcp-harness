@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Evernote MCP Harness (formerly EverWrapMCP): a local stdio MCP server that sits between an AI client and Evernote's official MCP (`https://mcp.evernote.com/mcp`) and harnesses it for agents: a curated four-tool read-only surface, client routing text, bounded/paged reads, a private note block list, and local masking of sensitive text (Presidio + per-language NER) before anything reaches the assistant. Python package `evernote_harness`; MCP registration name `evernote-harness`.
+Local Harness for Evernote MCP (formerly Evernote MCP Harness, originally EverWrapMCP; unofficial, not affiliated with Evernote): a local stdio MCP server that sits between an AI client and Evernote's official MCP (`https://mcp.evernote.com/mcp`) and harnesses it for agents: a curated four-tool read-only surface, client routing text, bounded/paged reads, a private note block list, and local masking of sensitive text (Presidio + per-language NER) before anything reaches the assistant. Python package `evernote_harness`; MCP registration name `evernote-harness`.
 
 Rename compatibility lives in `names.py` and must keep working: `EVERNOTE_HARNESS_*` env vars fall back to `EVERWRAP_*`; `.evernote-harness-local.json` falls back to `.everwrap-local.json`; the keychain reads the legacy `EverWrap:official-evernote-mcp` service; `src/everwrap/` holds `python -m everwrap.*` entry-point shims. The `everwrap-chunks-v1:` credential format marker is deliberately unchanged (stored credentials use it).
 

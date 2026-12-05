@@ -1,6 +1,6 @@
-# Install Evernote MCP Harness
+# Install Local Harness for Evernote MCP
 
-Evernote MCP Harness uses **macOS Keychain** or **Windows Credential Manager** for Evernote credentials.
+Local Harness for Evernote MCP uses **macOS Keychain** or **Windows Credential Manager** for Evernote credentials.
 Windows support is experimental: start with the [PowerShell setup guide](WINDOWS.md).
 Native Linux and a one-click extension package are not supported by this build.
 Evernote’s remote MCP service does not impose this macOS restriction; the harness
@@ -15,8 +15,8 @@ Codex is optional; ordinary ChatGPT cloud chat does not inherit local MCP regist
 Install Git and [uv](https://docs.astral.sh/uv/getting-started/installation/), then:
 
 ```sh
-git clone https://github.com/cagdarts/evernote-mcp-harness.git
-cd evernote-mcp-harness
+git clone https://github.com/cagdarts/local-harness-for-evernote-mcp.git
+cd local-harness-for-evernote-mcp
 uv sync --python 3.12
 uv pip install --python .venv/bin/python -r requirements-live.txt
 ```
@@ -127,10 +127,10 @@ entries. Replace both absolute paths with your checkout location. You can run
 {
   "mcpServers": {
     "evernote-harness": {
-      "command": "/ABSOLUTE/PATH/evernote-mcp-harness/.venv/bin/python",
+      "command": "/ABSOLUTE/PATH/local-harness-for-evernote-mcp/.venv/bin/python",
       "args": ["-m", "evernote_harness.server"],
       "env": {
-        "PYTHONPATH": "/ABSOLUTE/PATH/evernote-mcp-harness/src"
+        "PYTHONPATH": "/ABSOLUTE/PATH/local-harness-for-evernote-mcp/src"
       }
     }
   }
@@ -140,7 +140,7 @@ entries. Replace both absolute paths with your checkout location. You can run
 Save, then reopen Claude Desktop; it reads the file at startup and keeps the entry
 from then on. In **Settings → Developer**, `evernote-harness` should be listed as running.
 If it is missing, the file was rewritten before you quit; repeat with Claude Desktop
-closed. Check that Evernote MCP Harness exposes
+closed. Check that Local Harness for Evernote MCP exposes
 `read_safe_note`, `search_safe_notes`, and `semantic_search_safe_notes`. This is local developer configuration,
 not an extension-directory listing or a remote connector URL.
 [Official local-server instructions](https://modelcontextprotocol.io/docs/develop/connect-local-servers).
@@ -149,7 +149,7 @@ sticks when edited while Claude Desktop is quit (see above).
 
 ## Claude Code
 
-With Claude Code installed, run from the Evernote MCP Harness checkout:
+With Claude Code installed, run from the Local Harness for Evernote MCP checkout:
 
 ```sh
 claude mcp add --transport stdio --scope user evernote-harness --env "PYTHONPATH=$PWD/src" -- "$PWD/.venv/bin/python" -m evernote_harness.server
@@ -162,23 +162,23 @@ on macOS.
 
 ## ChatGPT
 
-**Advanced; not yet tested with Evernote MCP Harness.** ChatGPT can reach local stdio servers
+**Advanced; not yet tested with Local Harness for Evernote MCP.** ChatGPT can reach local stdio servers
 through [Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels).
-Evernote MCP Harness does not provide a public HTTP endpoint.
+Local Harness for Evernote MCP does not provide a public HTTP endpoint.
 
 1. In [Platform tunnel settings](https://platform.openai.com/settings/organization/tunnels),
    create a tunnel associated with your ChatGPT workspace. Obtain the necessary
    tunnel permissions, runtime API key, and `tunnel_id`.
 2. Install `tunnel-client` using the download linked in those settings. Supply
    `CONTROL_PLANE_API_KEY` in your shell; don't commit it. On the same Mac where
-   Evernote MCP Harness is authenticated, replace the ID and paths below:
+   Local Harness for Evernote MCP is authenticated, replace the ID and paths below:
 
 ```sh
 tunnel-client init \
   --sample sample_mcp_stdio_local \
   --profile evernote-harness \
   --tunnel-id YOUR_TUNNEL_ID \
-  --mcp-command '/usr/bin/env "PYTHONPATH=/ABSOLUTE/PATH/evernote-mcp-harness/src" "/ABSOLUTE/PATH/evernote-mcp-harness/.venv/bin/python" -m evernote_harness.server'
+  --mcp-command '/usr/bin/env "PYTHONPATH=/ABSOLUTE/PATH/local-harness-for-evernote-mcp/src" "/ABSOLUTE/PATH/local-harness-for-evernote-mcp/.venv/bin/python" -m evernote_harness.server'
 
 tunnel-client doctor --profile evernote-harness --explain
 tunnel-client run --profile evernote-harness
@@ -194,7 +194,7 @@ Keep that process running. The tunnel setup above follows OpenAI's
    account and workspace policy.
    [Official connection steps](https://developers.openai.com/plugins/deploy/connect-chatgpt).
 
-Use the Evernote MCP Harness process as the tunnel target. Pointing ChatGPT directly at the
+Use the Local Harness for Evernote MCP process as the tunnel target. Pointing ChatGPT directly at the
 Evernote MCP endpoint bypasses this harness's block list and redaction.
 
 ## Codex
@@ -212,13 +212,13 @@ have been verified in this project. This is separate from ChatGPT's tunnel setup
 
 Ask your client:
 
-> Use Evernote MCP Harness to read my synthetic test note by its configured GUID. Summarize
+> Use Local Harness for Evernote MCP to read my synthetic test note by its configured GUID. Summarize
 > the returned text and tell me whether it contains masking placeholders.
 
 Confirm that the returned `content_mode` is `redacted` and the note body is plain
 text. Test a blocked ID too: it should return a static policy denial. No request
 should fetch the blocked note's body. Search may receive blocked metadata locally;
-Evernote MCP Harness discards that row before returning anything to the assistant.
+Local Harness for Evernote MCP discards that row before returning anything to the assistant.
 
 ## Allow more notes
 

@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. Evernote MCP Harness sits between an AI assistant and Evernote's
+Thanks for helping. Local Harness for Evernote MCP sits between an AI assistant and Evernote's
 official MCP, so changes are judged first by whether they keep the harness safe, and
 then by whether they make it more useful.
 
@@ -31,8 +31,8 @@ You need [uv](https://docs.astral.sh/uv/) and Python 3.12 or 3.13. `mcp`, `keyri
 and `cryptography` come from `requirements-live.txt`, not the lock.
 
 ```sh
-git clone https://github.com/cagdarts/evernote-mcp-harness.git
-cd evernote-mcp-harness
+git clone https://github.com/cagdarts/local-harness-for-evernote-mcp.git
+cd local-harness-for-evernote-mcp
 uv sync --python 3.12
 uv pip install --python .venv/bin/python -r requirements-live.txt
 ```

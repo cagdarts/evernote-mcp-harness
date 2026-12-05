@@ -81,6 +81,17 @@ OAuth scope, and the server-side deploy paths and container name. The GitHub
 repository is now `cagdarts/evernote-mcp-harness`, so the published image moves to
 `ghcr.io/cagdarts/evernote-mcp-harness`.
 
+## Renamed to Local Harness for Evernote MCP (2026-12-05)
+
+"Evernote MCP Harness" read like Evernote's own product. The display name now puts
+the project's role first and names Evernote only as the thing it works with, the
+usual pattern for third-party tools: Local Harness for Evernote MCP, described as
+unofficial. The GitHub repository is now `cagdarts/local-harness-for-evernote-mcp`
+(GitHub redirects the old URLs). The package `evernote_harness`, the registration
+name `evernote-harness`, `EVERNOTE_HARNESS_*` settings, the policy file name and the
+keychain entry are technical identifiers and stay unchanged, so no install has to
+migrate again.
+
 ## Self-hosted connector removed (2026-12-04)
 
 The Docker/HTTP remote connector (`remote.py`, `remote_auth.py`, `evernote_link.py`,

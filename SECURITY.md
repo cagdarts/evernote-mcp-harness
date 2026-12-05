@@ -1,6 +1,6 @@
 # Security policy
 
-Evernote MCP Harness decides what an AI assistant can read from Evernote, so a flaw
+Local Harness for Evernote MCP decides what an AI assistant can read from Evernote, so a flaw
 in it can expose private notes. Please report security problems privately.
 
 ## Reporting a vulnerability

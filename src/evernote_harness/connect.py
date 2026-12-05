@@ -43,7 +43,7 @@ class ReadOnlyOAuthProvider(PersistedRefreshMixin, OAuthClientProvider):
 
 def require_read_only(tokens):
     if not tokens.scope or set(tokens.scope.split()) != {"read"}:
-        raise ValueError("Evernote MCP Harness requires a read-only OAuth grant.")
+        raise ValueError("Local Harness for Evernote MCP requires a read-only OAuth grant.")
     return tokens
 
 
@@ -122,7 +122,7 @@ class LoopbackCallback:
         self.expected_state = states[0]
         # This URL contains a public client ID, state, and PKCE challenge, not
         # the verifier, authorization code, or access/refresh tokens.
-        print("Authorize Evernote MCP Harness with read-only access:", flush=True)
+        print("Authorize Local Harness for Evernote MCP with read-only access:", flush=True)
         print(authorization_url, flush=True)
         try:
             opened = await asyncio.to_thread(webbrowser.open, authorization_url)
@@ -145,7 +145,7 @@ class LoopbackCallback:
             result = parse_callback(target, self.expected_state)
             self.result.set_result(result)
             status = "200 OK"
-            message = b"Authorization response received. You can return to Evernote MCP Harness."
+            message = b"Authorization response received. You can return to Local Harness for Evernote MCP."
         except Exception:
             pass  # Never log callback URLs, authorization codes, or request bytes.
         try:
@@ -181,7 +181,7 @@ async def connect():
     oauth = ReadOnlyOAuthProvider(
         server_url=SERVER_URL,
         client_metadata=OAuthClientMetadata(
-            client_name="Evernote MCP Harness",
+            client_name="Local Harness for Evernote MCP",
             redirect_uris=[AnyUrl(CALLBACK_URL)],
             token_endpoint_auth_method="none",
             scope="read",
